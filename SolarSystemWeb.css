@@ -1,0 +1,1177 @@
+
+:root {
+    --font-family: system-ui, sans-serif;
+    --global-backgroundColor: #c8c8c8;  /* wird mit dem Wert ColorGlobalBackground aus der solarsystemweb_config.js gesetzt */
+    --svgDwg-backgroundColor: #c8c8c8;  /* wird mit dem Wert ColorDrawingBackground aus der solarsystemweb_config.js gesetzt */
+    --helio-colorLabelDate: blue;
+    --helioFontSize: 14px;
+    --helioFontSizeLabels: 13px;
+    --helioFontSizeTextfields: 12px;
+    --helioFontSizeLinkButtons: 13px;
+    --helio-innerGridHeight: 87vh;      /* 87vh; */
+    --helio-innerGridSvgHeight: 75vh;   /* 80vh; */
+    --helio-numUpDownBtnWidth: 30px;    /* Button auf Mobile-Devices breiter machen */
+    --helio-numUpDownBtnMargin: 5px;    /* Abstand auf Mobile-Devices größer machen */
+    --helio-numUpDownInputWidth: 40px;  /* Abstand auf Mobile-Devices größer machen */
+    --helio-numUpDownInputMargin: 5px;  /* Abstand auf Mobile-Devices größer machen */
+    --helio-forBackBtnWidth: 30px;      /* Button auf Mobile-Devices breiter machen */
+    --helio-forBackBtnMargin: 10px;      /* Abstand auf Mobile-Devices größer machen */
+    --helio-settingsMarginTB: 5px;      /* Abstad innerhalb der Settings-Tabelle */
+    --fontSizeDayList: 13px;
+}
+
+/* This universal selector rule (* { box-sizing: border-box }) forces all elements to
+   include their padding and borders within their specified dimensions. Instead of the
+   default behavior where padding/borders stretch the box larger, your assigned
+   width/height stays exactly what you set, making layout design much more predictable.
+*/
+* {
+    box-sizing: border-box;
+    border: none;  /*  */
+    /* border: thin green solid; nur zum Testen, um zu sehen wie die Elemente dargestellt werden */
+    /* margin: 0;     darf nicht gesetzt werden, da sonst HTML-5 Dialoge nicht zentriert angezeigt werden  */
+     /*padding: 0;    darf nicht gesetzt werden, da sonst <ul> und <li> nicht funktionieren */
+}
+
+*:not(ul, ol) {
+  padding: 0;
+}
+
+
+/* Set height of body and the document to 100% */
+html {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--global-backgroundColor);
+  /*background-color: aliceblue;*/
+}
+
+/*
+svg {
+    transform: scale(1.5);
+}
+*/
+
+/* For Chrome/Edge and Safari */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+/*
+input[type="range"] {
+    appearance: none;
+    margin-bottom: 4px;
+    padding: 0px;
+    height: 4px;
+    &::-webkit-slider-thumb {
+        appearance: none;
+        background-color: red;
+        width: 5px;
+        height:12px;
+
+    }
+}
+*/
+
+/* For Firefox */
+input[type="number"] {
+    appearance: textfield;
+}
+
+
+/* Allgemein */
+.space5px {
+    margin-left: 5px;
+}
+
+.space10px {
+    margin-left: 10px;
+}
+
+.space15px {
+    margin-left: 15px;
+}
+
+.space20px {
+    margin-left: 20px;
+    border: none;
+}
+
+
+.about {
+    color: blue;
+}
+
+.externalResources {
+    color: forestgreen;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.externalResources > p {
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    margin-left: 10px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
+.mitLicense {
+    margin-left: 10px;
+}
+
+
+/* Hauptgrid 2 Zeilen eine Spalte */
+.mainGrid {
+    display: grid;
+    grid-template-rows: auto auto;    /* Link-Buttons, Helioz.Ansicht, Textfields-Row1, Textfields-Row2 */
+    grid-template-columns: 100%;
+}
+
+.mainGridHead {
+    grid-row: 1;
+    grid-column: 1;
+    /* background-color: aliceblue; */
+    border-width: 2px 0px 2px 0px;  /* top right bottom left */
+    border-style: solid;
+    border-color: #434343;
+}
+
+.mainGridHelio {
+    grid-row: 2;
+    grid-column: 1;
+    /* border: thin red solid; */
+    /*background-color: lightgrey;*/
+}
+
+
+.tablinkButton {
+    background-color: lightgray;
+    color: black;
+    float: left;
+    /*border: none;*/
+    border-width: 0px 1px 0px 0px;  /* top right bottom left */
+    border-style: solid;
+    border-color: #434343;
+    /*outline: none;*/
+    cursor: pointer;
+    padding: 2px 1px;
+    font-size: Var(--helioFontSizeLinkButtons);
+    width: 14.28%;
+}
+
+/*
+.tablinkButton:hover {
+    background-color: lightsteelblue;
+}
+*/
+
+.tabPanels {
+}
+
+
+/* Gridlayout für die Heliozentrische Ansicht */
+.helioOuterGrid {
+    display: grid;
+    /* grid-template-rows: max-content max-content max-content max-content;    Link-Buttons, Label/Settings/SVG, Textfields-Row1, Textfields-Row2 */
+    grid-template-rows: auto auto auto auto;    /* Label/Settings Helio-SVG */
+    grid-template-columns: 100%;
+    /* background-color: var(--global-backgroundColor); */
+    /* border: 2px solid magenta;   */
+    /* background-color: navajowhite; */
+
+}
+
+.helioOuterGridHead {
+    grid-row: 1;
+    grid-column: 1;
+    display: flex; /* all elements are one after another */
+    justify-content: flex-start;
+    align-items: center;
+    /* justify-content: space-between; */
+    /* flex-direction: column; */
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 5px;
+    padding-right: 7px;
+    border-width: 0px 0px 1px 0px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+/* Klasse zur Kennzeichnung aller child controls innerhalb des divs helioOuterGridHead */
+.childControl {
+    border: none;
+}
+
+.svgUpdateIndicator {
+    display: flex; /* all elements are one after another */
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.labelDate {
+    width: auto;
+    font-size: var(--helioFontSizeLabels);
+    font-weight: bold;
+    color: var(--helio-colorLabelDate);
+    border: none;
+    margin-left: 3px;
+    /* background-color: var(--global-backgroundColor); */
+}
+
+.labelHint {
+    margin-left: auto;   /*  das Item erscheint am rechten Rand */
+    width: auto;
+    text-align: right;
+    font-size: var(--helioFontSizeLabels);
+    font-weight: normal;
+    color: black;
+    border: none;
+    /* background-color:var(--global-backgroundColor); */
+}
+
+.helioForthAndBackContainer {
+    margin-left: 10px; /* */
+}
+
+.helioForthBackButton {
+    width: var(--helio-forBackBtnWidth);
+    text-align: center;
+    font-weight: bold;
+}
+
+.helioForthBackButtonMarginL {
+    margin-left: var(--helio-forBackBtnMargin);
+}
+
+.helioForthBackButtonMarginR {
+    margin-right: var(--helio-forBackBtnMargin);
+}
+
+
+.selectSettingsItem {
+    margin-right: 15px;
+    font-size: var(--helioFontSize);
+    /*background-color: var(--global-backgroundColor);*/
+}
+
+.selectOther {
+    padding-left: 6px;
+    font-size: var(--helioFontSize);
+    background-color: aliceblue;
+}
+
+.selectOther > option {
+    padding-left: 6px;
+}
+
+.chkAutoRapeat {
+    margin-left: var(--helio-forBackBtnMargin);
+}
+
+
+/* Controls zur Auswahl eines Datums und Zeit */
+.tsSetDateAndTimeContainer {
+    display: none;
+    font-size: var(--helioFontSizeLabels);
+    margin-left: 10px; /* */
+    /* padding: 1px; */
+    border: 1px solid gray;
+    background-color: aliceblue;
+    /* background-color: navajowhite; */
+}
+
+.tsSelectMillenium {
+    margin: 0px;
+    padding: 0px;
+    direction: rtl;
+}
+
+.tsSelectCentury {
+    margin: 0px;
+    padding: 0px;
+}
+
+.tsSelectMonth {
+    margin: 0px 0px 0px 5px; /*  top right bottom left */
+}
+
+.tsSelectHour {
+    margin: 0px 0px 0px 5px; /*  top right bottom left */
+    padding: 0px;
+    direction: rtl;
+}
+
+.tsSelectMinute {
+    margin: 0px;
+    padding: 0px;
+}
+
+
+
+
+.helioInnerGrid {
+    grid-row: 2;
+    grid-column: 1;
+    display: grid;
+    /* grid-template-rows: var(--helio-innerGridHeight);  */
+    grid-template-columns: max-content auto;
+    /* grid-template-columns:  50px auto; */
+    /*background-color: var(--global-backgroundColor);*/
+}
+
+
+.helioInnerGridToolbox {
+    grid-row: 1;
+    grid-column: 1; /*  */
+    /*background-color: var(--global-backgroundColor);*/
+    /* border-width: 0px 0px 0px 0px;  top right bottom left */
+    /* border-style: solid; */
+    /* border-color: gray; */
+    height: var(--helio-innerGridSvgHeight); /*  */
+}
+
+.helioNumUpDownButton {
+    width: var(--helio-numUpDownBtnWidth);
+    text-align: center;
+}
+
+.helioNumUpDownButtonMarginL {
+    margin-left: var(--helio-numUpDownBtnMargin);
+}
+
+.helioNumUpDownButtonMarginR {
+    margin-right: var(--helio-numUpDownBtnMargin);
+}
+
+.helioNumUpDownInput {
+    border-width: 1px 1px 1px 1px;  /* top right bottom left */
+    border-style: solid;
+    width: var(--helio-numUpDownInputWidth);
+    margin-left: var(--helio-numUpDownInputMargin);
+    margin-right: var(--helio-numUpDownInputMargin);
+    text-align: center;
+}
+
+
+/* Slider as alternate to the NumUpDown */
+.sliderContainer {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.sliderValueLabel {
+    vertical-align:middle;
+    font-size: 16px;
+}
+
+#idHelioSliderControl {
+    vertical-align:middle;
+}
+
+
+.helioInnerGridSvg {
+    grid-row: 1;
+    grid-column: 2; /*  */
+    background-color: var(--svgDwg-backgroundColor);
+    /* border: 2px solid seagreen;  */
+    height: var(--helio-innerGridSvgHeight); /*  */
+    padding: 3px 3px 3px 3px;  /* top right bottom left */
+}
+
+/* Ändert den Cursor für text-Elemente, die in svg erstellt werden */
+.svgText {
+  cursor: pointer;
+}
+
+.labelHintHelioSetting {
+    margin-left: 10px;
+    width: auto;
+    text-align: left;
+    font-size: var(--helioFontSizeLabels);
+    font-weight: normal;
+    color: black;
+    border: none;
+    /* background-color:var(--global-backgroundColor); */
+}
+
+
+
+/* Funktionsbuttons Helio */
+.helioFunctionButton {
+  display: flex;
+  justify-content: center; /* Horizontally centers */
+  align-items: center; /* Vertically centers */
+  width: 20px;
+  height: 20px;
+  margin: 5px 5px 10px 5px; /*  top right bottom left */
+}
+
+.helioFunctionButton > img {
+    width: 14px;
+    height: 14px;
+    margin: 0px;
+    padding: 0px;
+    /* border: thin red solid; */
+}
+
+
+/* Settings-Button Topo */
+.topoSettingsButton {
+  display: flex;
+  justify-content: center; /* Horizontally centers */
+  align-items: center; /* Vertically centers */
+  width: 20px;
+  height: 20px;
+  margin: 5px 5px 10px 5px; /*  top right bottom left */
+}
+
+.topoSettingsButton > img {
+    width: 14px;
+    height: 14px;
+    margin: 0px;
+    padding: 0px;
+    /* border: thin red solid; */
+}
+
+.chooseColor {
+    height: 16px;
+}
+
+
+/* Textfelder */
+
+.helioTextfieldTable {
+    background-color: aliceblue;
+    width: 100%;
+    overflow: none;
+    font-size: var(--helioFontSizeTextfields);
+    font-weight: 600;
+    border-collapse: collapse;
+    border-width: 2px 0px 2px 0px; /*  top right bottom left */
+    border-style: solid; /* */
+    border-color: gray; /* */
+}
+
+.TextfieldTableRowHead {
+    text-align: left;
+    padding-left: 4px;
+    border: 1px solid gray;
+}
+
+
+.TextfieldTableRow {
+  border: 1px solid gray;
+  padding: 0px 2px;
+  text-align: center;
+}
+
+
+/* Infobereich */
+.divInfo {
+    padding: 0px 0px 0px 0px;  /* top right bottom left */
+}
+
+.divInfoInner {
+    display: flex; /* all elements are one after another */
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 10px;
+    margin-left: 20px;
+}
+
+.labelInfo {
+    /* float: right;  richtet das Label am rechten Rand aus
+    width: auto;
+    margin-top: 10px;
+    margin-right: 10px;
+    text-align: right;
+    */
+    display: block;
+    margin-top: 10px;
+    margin-left: 5px;
+    width: auto;
+    font-size: 14px;
+    font-weight: normal;
+    color: black;
+    border: none;
+}
+
+.infoContent {
+    /*float: left;*/
+    padding: 5px 5px 5px 5px; /*  top right bottom left */
+    /* height: var(--helio-innerGridSvgHeight);  */
+}
+
+.selectPlanetInfo {
+    margin-top: 8px;
+    margin-left: 5px;
+    padding: 2px 10px 2px 10px; /* top right bottom left */
+    font-weight: bold;
+}
+
+
+
+/* Planetenpositionstabellen */
+
+.planetPosTable {
+    margin-top: 15px;
+    margin-left: 10px;
+    display: block;
+    width: auto;
+    overflow: auto;
+    font-weight: 600;
+    border-collapse: collapse;
+}
+
+.planetPosTable > caption {
+    caption-side: top;
+    margin-left: 10px;
+    text-align: left;
+}
+
+ .planetPosTableHead {
+    background-color: royalblue;
+    color: white;
+    padding: 2px 2px 5px 2px; /* top right bottom left */
+    border-collapse: collapse;
+    border-width: 2px 1px 2px 1px; /*  top right bottom left */
+    border-style: solid;
+    border-color: dimgray;
+}
+
+.planetPosTableData {
+    font-style:italic;
+    text-align: right;
+    padding: 2px 10px 2px 10px; /* top right bottom left */
+    border-collapse: collapse;
+    border-width: 2px 1px 2px 1px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.planetPosTableRow:nth-child(even) {
+    background-color: #e4ebf2;
+    color: #000;
+}
+
+.planetPosTableAlignRight {
+    text-align: right;
+}
+
+.planetPosTableAlignLeft {
+    text-align: left;
+}
+
+.planetPosTableErrorMsg {
+  padding: 20px 0px 0px 20px; /* top right bottom left */
+  text-align: left;
+  font-weight: bold;
+}
+
+
+
+
+/* Planetenpositionstabelle in der geozentrischen Ansicht */
+
+.innerPlanetPosDiv {
+    background-color: var(--svgDwg-backgroundColor);
+    /*
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    */
+}
+
+.innerPlanetPosTable {
+    background-color: aliceblue;
+    margin-top: 2px;
+    margin-left: 2px;
+    margin-right: 0px;
+    display: block;
+    width: auto;
+    overflow: auto;
+    font-size: 12px;
+    border-collapse: collapse;
+    border-width: 1px 1px 1px 1px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.innerPlanetPosTableData {
+    text-align: left;
+    padding: 2px 2px 2px 2px; /* top right bottom left */
+    border-collapse: collapse;
+    border-width: 1px 1px 1px 0px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.innerPlanetPosTableDataNoRightBorder {
+    border-width: 1px 0px 1px 1px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+    padding: 2px 2px 2px 2px; /*  top right bottom left */
+    text-align: right;
+}
+
+
+/* planet positions for the special days */
+.planetPosSpecialDaysHead {
+    margin-top: 0px;
+    margin-left: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: blue;
+}
+
+.planetPosSpecialDays {
+    background-color: aliceblue;
+    margin-top: 15px;
+    margin-left: 10px;
+    width: auto;
+    overflow: auto;
+    border-collapse: collapse;
+    border-width: 1px 1px 1px 1px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.specialDaysTd {
+    text-align: left;
+    padding: 2px 3px 2px 5px; /* top right bottom left */
+    border-collapse: collapse;
+    border-width: 1px 1px 1px 1px; /*  top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.specialDaysTdIndent {
+    font-size: 14px;
+    padding-left: 50px;
+}
+
+.specialDaysBoldBlue {
+    padding: 2px 5px 2px 5px; /* top right bottom left */
+    font-weight: bold;
+    color: blue;
+}
+
+
+
+
+/* Settings */
+.containerSettings {
+    /*background-color: lightsteelblue;*/
+    padding: 5px 0px 10px 10px;  /* top right bottom left */
+}
+
+.settingsTable {
+    display: block;
+    width: auto;
+    overflow: auto;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0.2em;
+    /*border-spacing: 0;*/
+    /* border: 1px solid red; */
+}
+
+
+.settingsTableForButtons {
+    display: block;
+    width: auto;
+    overflow: auto;
+    margin: 0 auto;
+    border-spacing: 2;
+    /* border: 1px solid red; */
+}
+
+
+.saveSettingsButton {
+    padding: 2px 10px 2px 10px;  /* top right bottom left */
+    margin: 10px 10px 25px 10px; /*  top right bottom left */
+}
+
+.saveSettingsButtonOther {
+    padding: 2px 10px 2px 10px;  /* top right bottom left */
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+.saveSettingsEtc {
+    /* padding: 2px 10px 2px 10px;  top right bottom left */
+    margin: 0px 0px 0px 10px;  /* top right bottom left */
+}
+
+/*
+*/
+
+.settingsCol {
+  padding-left: 10px;
+  padding-top: var(--helio-settingsMarginTB);
+  padding-bottom: var(--helio-settingsMarginTB);
+  text-align: left;
+}
+
+
+/* Gridlayout für den Log-Bereich */
+.logGrid {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    grid-template-columns: 100%;
+    /*background-color: lightgray;*/
+    width: 100%;
+}
+
+.logGridFirstRow {
+    display: flex;
+    grid-row: 1;
+    grid-column: 1;
+    padding: 3px;
+}
+
+.logGridSecondRow {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1;
+    padding: 3px;
+}
+
+.logGridThirdRow {
+    grid-row: 3;
+    grid-column: 1;
+    display: block grid;
+    padding: 2px;
+    margin: 2px;
+	/*background-color:lightgray;*/
+}
+
+.logLabel {
+    margin-left: 5px;
+    vertical-align: center;
+    border: none;
+}
+
+.logButtons {
+    margin-left: 10px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.logCheckbox {
+    margin-left: 5px;
+}
+
+
+
+/* Numeric Up Down style für den Standardfall (alle Elemente dicht and dicht) */
+
+.numUpDownContainer {
+    display: flex;
+    padding: 0px;
+    border: none;
+}
+
+.numUpDownButton {
+    width: 20px;
+    text-align: center;
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.numUpDownInput {
+    border-width: 1px 0px 1px 0px;  /* top right bottom left */
+    border-style: solid;
+    width: 40px;
+    margin-left: 0px;
+    margin-right: 0px;
+    text-align: center;
+}
+
+
+
+/* Tagesliste */
+
+.containerDayList {
+    margin-top: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    height: var(--helio-innerGridSvgHeight); /*  */
+    overflow: auto;
+}
+
+.tableDayList {
+    font-weight: bold;
+    /*border: 2px solid magenta;*/
+    font-size: var(--fontSizeDayList);
+    border-collapse: collapse;
+    /*width: 100%;*/
+}
+
+.rowBackground1 {
+    background-color: #F1F1F1;
+}
+
+.rowBackground2 {
+    background-color: #E1E1E1;
+}
+
+
+.rowTopActualDay {
+    border-width: 3px 3px 0px 3px;  /* top right bottom left */
+    border-style: solid;
+    border-color: magenta;
+}
+
+.rowCenterActualDay {
+    border-width: 0px 3px 0px 3px;  /* top right bottom left */
+    border-style: solid;
+    border-color: magenta;
+}
+
+.rowBottomActualDay {
+    border-width: 0px 3px 3px 3px;  /* top right bottom left */
+    border-style: solid;
+    border-color: magenta;
+}
+
+.rowTopOtherDay {
+    border-width: 2px 2px 0px 2px;  /* top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.rowCenterOtherDay {
+    border-width: 0px 2px 0px 2px;  /* top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.rowBottomOtherDay {
+    border-width: 0px 2px 2px 2px;  /* top right bottom left */
+    border-style: solid;
+    border-color: gray;
+}
+
+.rowSpace {
+    padding-top: 4px;
+}
+
+
+/* Allgemeine Eigenschaft für die verbundene Zelle */
+.DayListMoonImageCell {
+  /*background-color: aliceblue;*/
+  /*border: 1px solid gray;*/
+  text-align: center;
+  width: 60px;
+  /*padding-left: 10px;*/
+  /*vertical-align: middle;*/
+}
+
+.DayListMoonImage {
+    width: 26px;
+    height: 26px;
+    padding-top: 0px;
+}
+
+.DayListR1C1 {
+    color: blue;
+    padding-top: 0px;
+    padding-left: 4px;
+}
+
+.DayListR1C3 {
+    padding-top: 0px;
+    padding-right: 4px;
+}
+
+.DayListR2C1 {
+    color: blue;
+    font-weight: normal;
+    padding-left: 4px;
+}
+
+.DayListR3C1 {
+    padding-left: 4px;
+    padding-bottom: 4px;
+}
+
+.DayListR3C2 {
+    text-align: center;
+}
+
+
+
+/* Testpanel für die Textplazierung in der topozentrischen Ansicht */
+.testTopoPlanets {
+    display: flex;
+    flex-direction: row;
+}
+
+.testTopoNumUpDownInput {
+    border-width: 1px;
+    border-style: solid;
+    width: 50px;
+    text-align: center;
+}
+
+.testTopoNumUpDownButton {
+    width: 16px;
+    margin-left: 1px;
+    margin-right: 1px;
+    text-align: center;
+}
+
+
+/* Modal Dialog */
+.modal {
+	color: white;
+	border: 2px solid white;
+	background-color: teal;
+	padding: 10px;
+}
+
+dialog::selection {
+	background: transparent;
+}
+
+dialog[open]::backdrop {
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 50%);
+}
+
+
+/* modaler Yes/No Dialog */
+
+.dialogYesNoFooter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.dialogYesNoButton {
+    padding: 2px 10px 2px 10px;  /* top right bottom left */
+    width: 20%;
+}
+
+
+/* modaler Message Dialog */
+.dialogMsg {
+	color: white;
+	border: 2px solid white;
+	padding: 10px;
+	background-color: teal;
+}
+
+.dialogMsgFooter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.dialogMsgButton {
+    padding: 2px 10px 2px 10px;  /* top right bottom left */
+}
+
+
+
+/* External resources, copywright */
+
+details {
+  border: 1px solid #aaaaaa;
+  border-radius: 4px;
+  padding: 0.5em 0.5em 0;
+}
+
+summary {
+  font-weight: bold;
+  margin: -0.5em -0.5em 0;
+  padding: 0.5em;
+}
+
+details[open] {
+  padding: 0.5em;
+}
+
+details[open] summary {
+  border-bottom: 1px solid #aaaaaa;
+  margin-bottom: 0.5em;
+}
+
+div > ul {
+  padding-left: 20px;
+}
+
+ul > li {
+  margin-bottom: 10px;
+}
+
+
+/* Usermanual */
+
+.userManual {
+    background-color: aliceblue;
+}
+
+header {
+    display: block;
+}
+
+header > h2 {
+    text-align: center;
+    color: blue;
+    margin-bottom: 0px;
+}
+
+header > p {
+    text-align: center;
+}
+
+article {
+    margin-top: 15px;
+}
+
+article > div {
+    margin-left: 15px;
+}
+
+article > p {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    margin-left: 15px;
+    margin-right: 10px;
+    line-height: 1.2;
+}
+
+article > h2 {
+    margin-left: 10px;
+    margin-bottom: 0px;
+    color: blue;
+}
+
+article > h3 {
+    margin-top: 4px;
+    margin-left: 15px;
+    margin-bottom: 3px;
+    color: blue;
+}
+
+article > h4 {
+    margin-top: 4px;
+    margin-left: 15px;
+    margin-bottom: 3px;
+    color: blue;
+}
+
+article > img {
+    display: block;
+    margin-left: 15px;
+    margin-top: 5px;
+}
+
+
+.innerParagraph {
+    margin-left: 20px;
+}
+
+
+.btnTbl {
+    overflow: auto;
+    margin-left: 15px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+    border-width: 2px 2px 2px 2px; /*  top right bottom left */
+    border-style: solid; /* */
+    border-color: gray; /* */
+}
+
+.btnTblCol1 {
+    border: 1px solid gray;
+    padding-left: 3px;
+    padding-right: 3px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.btnTblCol1 > img {
+    margin-left: 3px;
+}
+
+.btnTblCol2 {
+    border: 1px solid gray;
+    padding-left: 10px;
+    padding-right: 3px;
+    text-align: left;
+}
+
+.btnTblRow {
+    border: 1px solid gray;
+    padding: 0px 2px;
+}
+
+.btnTblTopSpace {
+    margin-top: 10px;
+}
+
+.btnTblBottomSpace {
+    margin-bottom: 30px;
+}
+
+hr {
+    margin-left: 10px;
+    margin-right: 10px;
+    color: blue;
+    border-top: solid;
+    border-width: 5px;
+}
+
+
+/* suns eclipse table */
+
+.sunEclipseHeading {
+    color: blue;
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.sunEclipse {
+    overflow: auto;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+    border-width: 2px 2px 2px 2px; /*  top right bottom left */
+    border-style: solid; /* */
+    border-color: gray; /* */
+}
+
+.sunEclipseRow {
+    border: 1px solid gray;
+    padding: 0px 2px;
+}
+
+
+.sunEclipseCol {
+    border: 2px solid gray;
+    padding-left: 5px;
+    padding-right: 5px;
+    text-align: left;
+    white-space: nowrap;
+}

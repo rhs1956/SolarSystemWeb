@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="Author" content="RHS">
+    <meta name="description" content="Solarsystem helio- und topozentrisch">
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<meta http-equiv="content-type" content="application/xhtml+xml; charset=utf-8">
+	<meta http-equiv="expires" content="0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarSystemWeb</title>
+
+    <link rel="stylesheet" href="SolarSystemWeb.css">
+
+    </head>
+
+    <body onload="onPageLoadComplete();">
+
+        <!-- Hauptgrid:  erste Row für die Navigationsbuttons, zweite Row für die einzelnen div-Container -->
+        <div class="mainGrid">
+            <!--
+            Die erste Row ist für die Navigationsbuttons.
+            Der Tab-Button2 schaltet nur den Inhalt vom svg-Tag um, bleibt aber ebenfalls im idDívSVG
+            -->
+            <div class="mainGridHead">
+                <button id="IdTab-1" class="tablinkButton" data-arg1='idDívSVG'      data-arg2='TabSvgHelio' onclick="onTabButton_Click(this)">Heliozentrisch</button>
+                <button id="IdTab-2" class="tablinkButton" data-arg1='idDívSVG'      data-arg2='TabSvgGeo'   onclick="onTabButton_Click(this)">Geozentrisch</button>
+                <button id="IdTab-3" class="tablinkButton" data-arg1='idDívSVG'      data-arg2='TabSvgTopo'  onclick="onTabButton_Click(this)">Topozentrisch</button>
+                <button id="IdTab-4" class="tablinkButton" data-arg1='IdDivDayList'  data-arg2='TabDayList'  onclick="onTabButton_Click(this)">Tagesliste</button>
+                <button id="IdTab-5" class="tablinkButton" data-arg1='IdDivInfo'     data-arg2='TabInfo'     onclick="onTabButton_Click(this)">Info</button>
+                <button id="IdTab-6" class="tablinkButton" data-arg1='IdDivSettings' data-arg2='TabSettings' onclick="onTabButton_Click(this)">Einstellungen</button>
+                <button id="IdTab-7" class="tablinkButton" data-arg1='IdDivLog'      data-arg2='TabLog'      onclick="onTabButton_Click(this)">Log</button>
+            </div>
+
+            <!-- Die zweite Row Row enthält die einzenen div-Container -->
+            <div id="IdMainGridDivContainer" class="mainGridHelio">
+                <div class="tabPanels" >
+
+                    <!-- Heliozentrische Ansicht -->
+                    <div id="idDívSVG" >
+
+                        <div class="helioOuterGrid">
+                            <!-- Die erste Row ist für das Date-Label, das Hint-Label sowie die Items für die Einstellungen
+                                 Über das hidden-Attribut werden die einzelnen Items sichtbar/unsichtbar geschaltet
+                            -->
+                            <div class="helioOuterGridHead">
+
+                                <!-- Indikator für den minütlichen Update -->
+                                <div id="idSvgUpdateIndicator" class="svgUpdateIndicator">
+                                    <svg width="17px" height="8px" viewBox="0, 0, 17, 8" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="0" y="0" width="17" height="8" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <rect id="idUpdateIndicatorMain1" x="1" y="1" width="0" height="3" stroke="none" stroke-width="0" fill="limegreen"></rect>
+                                        <rect id="idUpdateIndicatorMain2" x="1" y="4" width="0" height="3" stroke="none" stroke-width="0" fill="magenta"></rect>
+                                    </svg>
+                                </div>
+
+                                <label id="idLabelDate" class="labelDate childControl" onclick="onDateLabel_Click(this)">LabelDate</label>
+
+                                <div id="idHelioForthAndBackContainer" class="helioForthAndBackContainer childControl" hidden>
+                                    <button class="helioForthBackButton helioForthBackButtonMarginR" onclick="onButtonTsBack_Click()">&#x3c;</button>
+
+                                    <select id="idSelectTimespan" class="selectOther">
+                                        <option value="1">5 Minuten</option>
+                                        <option value="2">15 Minuten</option>
+                                        <option value="3">1 Stunde</option>
+                                        <option value="4">1 Tag</option>
+                                        <option value="5">1 Woche</option>
+                                        <option value="6">1 Monat</option>
+                                        <option value="7">1 Jahr</option>
+                                    </select>
+
+                                    <button class="helioForthBackButton helioForthBackButtonMarginL" onclick="onButtonTsForth_Click()">&#x3e;</button>
+                                </div>
+
+                                <div id="idTsSetDateAndTimeContainer" class="tsSetDateAndTimeContainer childControl" data-argDisplay='useDisplay'>
+
+                                    <select id="idTsSelectMillenium" class="tsSelectMillenium">
+                                        <option value="19">19</option>
+                                        <option value="20">20</option>
+                                    </select>
+
+                                    <select id="idTsSelectCentury" class="tsSelectCentury">
+                                        <option value="0">00</option>
+                                        <option value="1">01</option>
+                                        <option value="2">02</option>
+                                    </select>
+
+                                    <select id="idTsSelectMonth" class="tsSelectMonth">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mrz</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">Mai</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Okt</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dez</option>
+                                    </select>
+
+                                    <select id="idTsSelectDay" class="tsSelectDay space5px">
+                                    </select>
+
+                                    <select id="idTsSelectHour" class="tsSelectHour">
+                                    </select>
+
+                                    <label>:</label>
+
+                                    <select id="idTselectMinute" class="tsSelectMinute">
+                                    </select>
+
+                                </div>
+
+                               	<input type="checkbox" id="idChkAutoRepeat" class="chkAutoRapeat" title="Automatische Wiederholung Vor/Zurück"></input>
+
+                                <select id="idTimeMode" class="selectOther space10px">
+                                    <option value="1">Zeitspanne</option>
+                                    <option value="2">Zeitpunkt</option>
+                                </select>
+
+                                <label id="idLabelHint" class="labelHint childControl">LabelHint</label>
+
+
+                                <!-- settings items helio -->
+                                <select id="idSelectSettingsItemHelio" class="selectSettingsItem childControl" hidden>
+                                    <option value="ItemPlanetHelio"> Darstellung bis Planet (Helio) </option>
+                                    <option value="ItemPlanetGeo"> Darstellung bis Planet (Geo) </option>
+                                    <option value="idHelioRotX"> Drehung um X in Grad </option>
+                                    <option value="idHelioRotY"> Drehung um Y in Grad </option>
+                                    <option value="idHelioRotZ"> Drehung um Z in Grad </option>
+                                    <option value="idHelioOffsetX"> Horizontale Verschiebung in Mio km </option>
+                                    <option value="idHelioOffsetY"> Vertikale Verschiebung in Mio km </option>
+                                    <option value="idHelioMarginLR"> Linker/Rechter Rand in Mio km</option>
+                                    <option value="idHelioMarginTB"> Oberer/Unterer Rand in Mio km</option>
+                                    <option value="idOuterPlanetDistHelio"> Abstand zu den äußeren Planeten (Helio) </option>
+                                    <option value="idOuterPlanetDistGeo"> Abstand zu den äußeren Planeten (Geo) </option>
+                                    <option value="idOuterPlanetSpacing"> Abstand der äußeren Planeten untereinander </option>
+                                    <option value="idMoonOrbitFactor"> Vergrößerungsfaktor Mondorbit </option>
+                                    <option value="idObserverLineLen"> Blickrichtungslinienlänge </option>
+                                    <option value="idZodiacTropicSideric"> Tierkreismodus </option>
+                                    <option value="idViewportHeight"> Viewporthöhe für die Grafik </option>
+                                    <option value="idColorBackgroundHelio"> Hintergrundfarbe </option>
+                                    <option value="idColorZodiacHelio"> Tierkreisfarbe </option>
+                                    <option value="idColorPolarLinesHelio"> Polarlinienfarbe </option>
+                                    <option value="idColorPlanetOrbitHelio"> Planetenorbitfarbe </option>
+                                </select>
+
+                                <!--
+                                    <option value="idShowZodiac"> Tierkreis anzeigen </option>
+                                    <option value="idShowPolarLines"> Polarlinien anzeigen </option>
+                                -->
+
+                                <select id="idSelectPlanetHelio" class="selectOther childControl" hidden>
+                                    <option value="Mars">Mars</option>
+                                    <option value="Jupiter">Jupiter</option>
+                                    <option value="Saturn">Saturn</option>
+                                    <option value="Uranus">Uranus</option>
+                                    <option value="Neptune">Neptun</option>
+                                    <option value="Pluto">Pluto</option>
+                                </select>
+
+                                <select id="idSelectPlanetGeo" class="selectOther childControl" hidden>
+                                    <option value="Mars">Mars</option>
+                                    <option value="Jupiter">Jupiter</option>
+                                    <option value="Saturn">Saturn</option>
+                                    <option value="Uranus">Uranus</option>
+                                    <option value="Neptune">Neptun</option>
+                                    <option value="Pluto">Pluto</option>
+                                </select>
+
+                                <div id="idHelioNumUpDownContainer" class="childControl" hidden>
+                                    <button class="helioNumUpDownButton helioNumUpDownButtonMarginL" commandfor="idHelioNumUpDownControl" command="--decrementLarge"> - - </button>
+                                    <button class="helioNumUpDownButton helioNumUpDownButtonMarginL" commandfor="idHelioNumUpDownControl" command="--decrement"> - </button>
+                                   	<input type="number" id="idHelioNumUpDownControl" class="helioNumUpDownInput"></input>
+                                    <button class="helioNumUpDownButton helioNumUpDownButtonMarginR" commandfor="idHelioNumUpDownControl" command="--increment"> + </button>
+                                    <button class="helioNumUpDownButton helioNumUpDownButtonMarginR" commandfor="idHelioNumUpDownControl" command="--incrementLarge"> ++ </button>
+                                </div>
+
+                                <div id="idHelioSliderContainer" class="sliderContainer childControl" data-argDisplay='useDisplay'>
+                                    <input type="range" id="idHelioSliderControl"></input>
+                                    <output id="idSliderValue" class="sliderValueLabel"></output>
+                                </div>
+
+                                <select id="idSelectZodiacMode" class="selectOther childControl" hidden>
+                                    <option value="1"> tropisch </option>
+                                    <option value="2"> siderisch </option>
+                                </select>
+
+                                <select id="idSelectShowZodiac" class="selectOther childControl" hidden>
+                                    <option value="1"> ja </option>
+                                    <option value="2"> nein </option>
+                                </select>
+
+                                <select id="idSelectShowPolar" class="selectOther childControl">
+                                    <option value="1"> ja </option>
+                                    <option value="2"> nein </option>
+                                </select>
+
+
+                                <!-- settings items topo -->
+                                <select id="idSelectSettingsItemTopo" class="selectSettingsItem childControl" hidden>
+                                    <option value="ItemBackgroundTopo"> Hintergrundfarbe </option>
+                                    <option value="ItemStaightDownTopo"> Lotlinienfarbe </option>
+                                </select>
+
+                                <input type="color" id="idInputColor" class="chooseColor childControl" name="foreground" value="#e66465" />
+
+                                <!--
+                                <label id="idLabelHintHelioSettings" class="labelHintHelioSetting childControl">"&#160;</label>
+
+                                <div class="childControl">
+                                    <button class="numUpDownButton" commandfor="idViewportHeight" command="--decrement"> - </button>
+                                   	<input type="number" id="idViewportHeight" class="numUpDownInput" min="60" max="100" step="1" value="75"></input>
+                                    <button class="numUpDownButton" commandfor="idViewportHeight" command="--increment"> + </button>
+                                </div>
+                                -->
+                            </div>
+
+
+                            <!-- Das innere Grid enthält einen linksseitigen Bereich für Buttons, den Hauptbereich für die svg-Grafik und ein rechtseitigen Bereich für die Einstellungen -->
+                            <div class="helioInnerGrid">
+                                <div id="idSvgHelioToolbox" class="helioInnerGridToolbox">
+                                    <!--
+                                    <button  onclick="Button3_click()">x</button>
+                                    -->
+
+                                    <button id="idSettingsButton" class="helioFunctionButton" data-arg1='CmdSettings' onclick="onHelioFunctionButton_Click(this)" title="Einstellungen für heliozentrische Ansicht">
+                                        <img id="idSettings" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdResetToSaved' onclick="onHelioFunctionButton_Click(this)" title="Zurücksetzen auf Anfangswerte">
+                                        <img id="idResetToSaved" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdResetToDefault' onclick="onHelioFunctionButton_Click(this)" title="Zurücksetzen auf Standardwerte (nur Rotation)">
+                                        <img id="idResetToDefault" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdTopView' onclick="onHelioFunctionButton_Click(this)" title="Draufsicht">
+                                        <img id="idTopView" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdSideView' onclick="onHelioFunctionButton_Click(this)" title="Seitenansicht">
+                                        <img id="idSideView" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdShowZodiac' onclick="onHelioFunctionButton_Click(this)" title="Tierkreis anzeigen">
+                                        <img id="idShowZodiac" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdShowPolar' onclick="onHelioFunctionButton_Click(this)" title="Polarwinkellinien anzeigen">
+                                        <img id="idShowPolar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <button class="helioFunctionButton" data-arg1='CmdShowScaleOfDegrees' onclick="onHelioFunctionButton_Click(this)" title="Gradskala temporär anzeigen">
+                                        <img id="idShowScaleOfDegrees" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="></img>
+                                    </button>
+
+                                    <!--
+                                    -->
+                                </div>
+
+                                <!-- innere Planetenpositionstabelle für die geozentrische Ansicht -->
+                                <div id="idInnerPlanetPosGeo" class="innerPlanetPosDiv" data-argDisplay='useDisplay'>
+                                </div>
+
+
+                                <!-- Die zeite Row ist für die svg-Grafik -->
+                                <div id="SvgData" class="helioInnerGridSvg">
+                                </div>
+
+                                <!--
+                                    <svg width="100%" height="100%" viewBox="-600, -222, 802, 444" preserveAspectRatio = "xMidYMid meet" style = "background: #c8c8c8" xmlns = "http://www.w3.org/2000/svg" >
+                                        <circle cx="550" cy="-50" r="100" stroke="red" stroke-width="2" fill="yellow"></circle>
+                                    </svg>
+                                -->
+                            </div>
+
+
+                            <!-- Textfelder -->
+                            <div id="IdHelioInnerGridBottomTextfields">
+
+                                <!-- Testpanel für die Textplazierung in der topozentrischen Ansicht -->
+                                <div id="idTestTopo" class="testTopoPlanets" data-argDisplay='useDisplay'>
+                                    <label class="logLabel">Az1:</label>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAziPlanet1" command="--decrement"> - </button>
+                                   	<input type="number" id="idNumUpDownAziPlanet1" class="testTopoNumUpDownInput" oncommand="onTestTopoNumUpDown_Click(event)" onchange="onTestTopoNumUpDown_Click(event)" min="0" max="360" step="0.1" value="30"></input>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAziPlanet1" command="--increment"> + </button>
+
+                                    <label class="logLabel">Alt1:</label>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAltPlanet1" command="--decrement"> - </button>
+                                   	<input type="number" id="idNumUpDownAltPlanet1" class="testTopoNumUpDownInput" oncommand="onTestTopoNumUpDown_Click(event)" onchange="onTestTopoNumUpDown_Click(event)" min="0" max="360" step="0.1" value="30"></input>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAltPlanet1" command="--increment"> + </button>
+
+
+                                    <label class="logLabel">&nbsp;Az2:</label>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAziPlanet2" command="--decrement"> - </button>
+                                   	<input type="number" id="idNumUpDownAziPlanet2" class="testTopoNumUpDownInput" oncommand="onTestTopoNumUpDown_Click(event)" onchange="onTestTopoNumUpDown_Click(event)" min="0" max="360" step="0.1" value="30"></input>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAziPlanet2" command="--increment"> + </button>
+
+                                    <label class="logLabel">Alt2:</label>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAltPlanet2" command="--decrement"> - </button>
+                                   	<input type="number" id="idNumUpDownAltPlanet2" class="testTopoNumUpDownInput" oncommand="onTestTopoNumUpDown_Click(event)" onchange="onTestTopoNumUpDown_Click(event)" min="0" max="360" step="0.1" value="30"></input>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAltPlanet2" command="--increment"> + </button>
+
+
+                                    <label class="logLabel">&nbsp;Az3:</label>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAziPlanet3" command="--decrement"> - </button>
+                                   	<input type="number" id="idNumUpDownAziPlanet3" class="testTopoNumUpDownInput" oncommand="onTestTopoNumUpDown_Click(event)" onchange="onTestTopoNumUpDown_Click(event)" min="0" max="360" step="0.1" value="30"></input>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAziPlanet3" command="--increment"> + </button>
+
+                                    <label class="logLabel">Alt3:</label>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAltPlanet3" command="--decrement"> - </button>
+                                   	<input type="number" id="idNumUpDownAltPlanet3" class="testTopoNumUpDownInput" oncommand="onTestTopoNumUpDown_Click(event)" onchange="onTestTopoNumUpDown_Click(event)" min="0" max="360" step="0.1" value="30"></input>
+                                    <button class="testTopoNumUpDownButton" commandfor="idNumUpDownAltPlanet3" command="--increment"> + </button>
+                                </div>
+
+                                <table class="helioTextfieldTable">
+
+                                    <tr>
+                                      <td class="TextfieldTableRowHead">Sonne</td>
+                                      <td id="idLabelRow1Col1" class="TextfieldTableRow">idLabelRow1Col1</td>
+                                      <td id="idLabelRow1Col2" class="TextfieldTableRow">idLabelRow1Col2</td>
+                                      <td id="idLabelRow1Col3" class="TextfieldTableRow">idLabelRow1Col3</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td class="TextfieldTableRowHead">Erde</td>
+                                      <td id="idLabelRow2Col1" class="TextfieldTableRow">idLabelRow2Col1</td>
+                                      <td id="idLabelRow2Col2" class="TextfieldTableRow">idLabelRow2Col2</td>
+                                      <td id="idLabelRow2Col3" class="TextfieldTableRow">idLabelRow2Col3</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td class="TextfieldTableRowHead">Mond</td>
+                                      <td id="idLabelRow3Col1" class="TextfieldTableRow">idLabelRow3Col1</td>
+                                      <td id="idLabelRow3Col2" class="TextfieldTableRow">idLabelRow3Col2</td>
+                                      <td id="idLabelRow3Col3" class="TextfieldTableRow">idLabelRow3Col3</td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!--
+                            -->
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Tagesliste -->
+                    <div id="IdDivDayList" class="containerDayList">
+                    </div>
+
+
+                    <!-- Planeteninfobereich -->
+                    <div id="IdDivInfo" class="divInfo">
+
+                        <select id="idSelectInfo" class="selectPlanetInfo">
+                            <option value="Manual">Bedienungsanleitung/User manual</option>
+                            <option value="About">Copyrights und Sonstiges</option>
+                            <option value="SvgPlanetSizeAndDistance">Maßstabsgerechte Planetengrößen- und Abstände</option>
+                            <option value="SolarEclipse">Kommende Sonnenfinsternis</option>
+                            <option value="PosHelio">Positionstabelle Heliozentrisch</option>
+                            <option value="PosGeo">Positionstabelle Geozentrisch</option>
+                            <option value="PosTopo">Positionstabelle Topozentrisch</option>
+                            <option value="PosSpecialDays">Sonnenposition Sommersonnenwenden usw.</option>
+                            <option value="Sun">Sonne</option>
+                            <option value="Mercury">Merkur</option>
+                            <option value="Venus">Venus</option>
+                            <option value="Earth">Erde</option>
+                            <option value="Moon">Mond</option>
+                            <option value="Mars">Mars</option>
+                            <option value="Jupiter">Jupiter</option>
+                            <option value="Saturn">Saturn</option>
+                            <option value="Uranus">Uranus</option>
+                            <option value="Neptune">Neptun</option>
+                            <option value="Pluto">Pluto</option>
+                        </select>
+
+                        <div id="idDivInfoInner" class="divInfoInner">
+                            <!-- Indikator für den minütlichen Update -->
+                            <svg width="15px" height="6px" viewBox="0, 0, 15, 6" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="15" height="6" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                <rect id="idUpdateIndicatorInfo" x="1" y="1" width="0" height="4" stroke="none" stroke-width="0" fill="limegreen"></rect>
+                            </svg>
+
+                            <label id="idLabelDatePlanetPosTable" class="labelDate">LabelDate</label>
+                        </div>
+
+                        <div id="IdDivInfoContent" class="infoContent">
+                        </div>
+
+                        <div id="IdUserManual" class="userManual">
+                            <header>
+                              <h2>Bedienungsanleitung&nbsp;&nbsp;&nbsp;<a href="#idUserManualEn">User Manual</a></h2>
+
+
+                            </header>
+
+                            <article>
+                                <h3 id="idVersion"></h3>
+                            </article>
+
+                            <article>
+                                <h3>Navigationsleiste</h3>
+                                <div>
+                                    <svg width="595px" height="18px" viewBox="0, 0, 595, 18" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <rect x="0" y="1" width="85" height="16" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <text fill="white" font-size="12" font-weight="bold" x="3" y="13">Heliozentrisch</text>
+                                        <g stroke="dimgray" stroke-width="1" fill="lightgray">
+                                            <rect x="85" y="1" width="85" height="16"></rect>
+                                            <rect x="170" y="1" width="85" height="16"></rect>
+                                            <rect x="255" y="1" width="85" height="16"></rect>
+                                            <rect x="340" y="1" width="85" height="16"></rect>
+                                            <rect x="425" y="1" width="85" height="16"></rect>
+                                            <rect x="510" y="1" width="85" height="16"></rect>
+                                        </g>
+                                        <g font-size="12" font-weight="bold">
+                                            <text x="95" y="13">Geozentrisch</text>
+                                            <text x="175" y="13">Topozentrisch</text>
+                                            <text x="275" y="13">Tagesliste</text>
+                                            <text x="370" y="13">Info</text>
+                                            <text x="430" y="13">Einstellungen</text>
+                                            <text x="540" y="13">Log</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <table class="btnTbl btnTblTopSpace btnTblBottomSpace">
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Heliozentrisch</td>
+                                    <td class="btnTblCol2">Sonnensystemdarstellung mit der Sonne im Zentrum</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Geozentrisch</td>
+                                    <td class="btnTblCol2">Sonnensystemdarstellung mit der Erde im Zentrum</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Topozentrisch</td>
+                                    <td class="btnTblCol2">Planetenpositionen vom eigenen Standort auf der Erde aus gesehen</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Tagesliste</td>
+                                    <td class="btnTblCol2">Tagesliste mit Sonnen-Auf/Untergangszeiten, Mondphasen usw.</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Info</td>
+                                    <td class="btnTblCol2">Planetenpositionstabellen, Planeteneigenschaften usw.</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Einstellungen</td>
+                                    <td class="btnTblCol2">Haupteinstellungen, wie z.B. eigener Standort</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Log</td>
+                                    <td class="btnTblCol2">Interne Programmausgaben, z.B. zur Fehlersuche</td>
+                                  </tr>
+                                </table>
+                            </article>
+
+                            <article>
+                                <h3>Leiste unterhalb der Navigationsleiste</h3>
+                                <div>
+                                    <svg width="550px" height="20px" viewBox="0, 0, 550, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <rect x="4" y="6" width="17" height="8" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <rect x="5" y="7" width="14" height="3" stroke="none" stroke-width="0" fill="limegreen"></rect>
+                                        <rect x="5" y="11" width="7" height="3" stroke="none" stroke-width="0" fill="magenta"></rect>
+                                        <text fill="blue" font-size="13" font-weight="bold" x="25" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                        <text font-size="13" x="320" y="15">Wintersonnenwende 21.12.2026, 21:50:22</text>
+                                    </svg>
+                                </div>
+                                <p>In der Leiste unterhalb der Navigationsleiste werden unter anderem das <b>Datums/Uhrzeitfeld</b> (linksbündig), das <b>Infofeld</b> (rechtbündig)
+                                    sowie weitere Felder für Einstellungen, Auswahl einer Zeitspanne oder eines Zeitpunktes angezeigt.</p>
+                                <p>Beim Klick auf ein <b>Tierkreissymbol</b>, den Texten für die <b>WSW</b>, <b>SSW</b>, <b>TNG</b>, <b>FP</b> oder <b>A</b> (Apogäum),
+                                    <b>P</b> (Perigäum) wird im Infofeld ein Hinweis ausgegeben. In der topozentrischen Ansicht werden, bei einm Klick auf den Planetennamen
+                                    die Winkel für den Azimut und die Altitude im Infofeld angezeigt.</p>
+                            </article>
+
+                            <article>
+                                <h4>Aktualisierungintervallanzeige</h4>
+                                <div>
+                                    <svg width="80px" height="20px" viewBox="0, 0, 80, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <rect x="4" y="6" width="17" height="8" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <rect x="5" y="7" width="14" height="3" stroke="none" stroke-width="0" fill="limegreen"></rect>
+                                        <rect x="5" y="11" width="7" height="3" stroke="none" stroke-width="0" fill="magenta"></rect>
+                                        <text fill="blue" font-size="13" font-weight="bold" x="25" y="15">Di 10. ...</text>
+                                    </svg>
+                                </div>
+
+                                <p>Der obere Balken zeigt die zur vollen Minute verbleibende Zeitspanne bis zur Aktualiserung der Planetenpositionen.
+                                    Der untere Balken zeigt die verbleibende Zeitspanne bis zum Neuzeichnen des Sonnensystems. Je nach Einstellung beträgt
+                                    die Zeitspanne 1-5 Minuten.</p>
+                            </article>
+
+                            <article>
+                                <h4>Datums/Uhrzeitfeld</h4>
+                                <p>Das Datums/Uhrzeitfeld wird jede Minute aktualisiert.</p>
+
+                                <div>
+                                    <svg width="210px" height="20px" viewBox="0, 0, 210, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <text fill="blue" font-size="13" font-weight="bold"x="5" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <svg width="414px" height="20px" viewBox="0, 0, 414, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <text fill="magenta" font-size="13" font-weight="bold"x="5" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                        <g stroke="dimgray" stroke-width="1" fill="white">
+                                            <rect x="205" y="3" width="20" height="14"></rect>
+                                            <rect x="230" y="3" width="60" height="14"></rect>
+                                            <rect x="295" y="3" width="20" height="14"></rect>
+                                            <rect x="320" y="5" width="10" height="10"></rect>
+                                            <rect x="340" y="3" width="65" height="14"></rect>
+                                        </g>
+                                        <g font-size="12" font-weight="bold">
+                                            <text x="212" y="13">&#x2039;</text>
+                                            <text x="245" y="14">1 Tag</text>
+                                            <text x="303" y="13">&#x203A;</text>
+                                            <text x="322" y="13">&#x2713;</text>
+                                            <text x="343" y="14">Zeitspanne</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <svg width="430px" height="20px" viewBox="0, 0, 430, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <text fill="magenta" font-size="13" font-weight="bold"x="5" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                        <g stroke="dimgray" stroke-width="1" fill="white">
+                                            <rect x="205" y="3" width="140" height="14"></rect>
+                                            <rect x="360" y="3" width="60" height="14""></rect>
+                                        </g>
+                                        <g font-size="12" font-weight="bold">
+                                            <text x="210" y="14">&#x036E;&#xa0;20&#xa0;26&#xa0;&#x036E;&#xa0;&#xa0;Nov&#xa0;&#x036E;&#xa0;&#xa0;7&#xa0;&#x036E;&#xa0;&#xa0;&#xa0;&#x036E;&#xa0;17:50&#xa0;&#x036E;</text>
+                                            <text x="365" y="14">Zeitpunkt</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <p>Beim <strong>Klick auf das Datumsfeld</strong> erscheint eine Auswahlbox mit Pfeiltasten, eine Checkbox für automatisches Vor/Zurück und eine
+                                   weitere Auswahlbox für die Wahl zwischen einer <i>Zeitspanne</i> und einem <i>Zeitpunkt</i>. Die Auswahl der <i>Zeitspanne</i> umfasst 5 min, 15 min,
+                                   1 Stunde, 1 Tag, 1 Woche, 1 Monat und 1 Jahr.</p>
+                                <p>Das Datumsfeld wird in <i>magenta</i> angezeigt und es findet keine automatische Aktualisierung der Planetenpositionen bzw. Zeichnung mehr statt.</p>
+                                <p>Bei <strong>Auswahl einer Zeitspanne</strong> wird diese über die Pfeiltasten zur aktuellen Zeit addiert bzw. subtrahiert. Ist die Checkbox
+                                   abgehakt, wird der Vorgang der zuletzt gedrückten Pfeiltaste automatisch ca. jede Sekunde wiederholt.
+                                   Die Darstellung wird entsprechend aktualisiert.</p>
+                                <p>Bei <strong>Auswahl eines Zeipunktes</strong> kann das gewünschte Datum und die Uhrzeit ausgewählt werden. Die Darstellung wird entsprechend aktualisiert.</p>
+                                <p>Beim erneuten <strong>Klick auf das Datumsfeld</strong> wird wieder auf das aktuelle Datum zurückgeschaltet und die Zeichnung entsprechend aktualisiert.</p>
+                            </article>
+
+                            <article>
+                                <h2>Heliozentrische Ansicht</h2>
+                                <h3>Schaltfläche Einstellungen</h3>
+                                <img id="idDokSettings1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="16px">
+                                <p>Beim Klick auf die Schaltfläche <strong>Einstellungen</strong> erscheint in der Zeile in der sonst das Datum/Zeitfeld angezeigt wird eine Auswahlbox.
+                                   Mit Ausnahme der x/y-Verschiebung, des zuletzt dargestellten Planeten, des Abstands zu den äußeren Planeten und der Seitenränder gelten diese
+                                   Einstellungen auch für die geozentrische Darstellung.
+                                </p>
+
+                                <p>Hinweise zu den nicht selbsterkärenden Einstellungen:</p>
+
+                                <p>&#8226;&nbsp;<strong>Abstand zu den äußeren Planeten</strong></p>
+                                <p class="innerParagraph">Da die Abstände der äußeren Planeten zu den inneren in der Realität sehr groß ist, in der Darstellung aber alle Planeten Platz finden
+                                    sollen, kann zwischen Mars und Jupiter ein zusätzlicher Abstand eingefügt werden, um die äußeren Planeten wenigstens optisch ein wenig von den inneren zu
+                                    trennen. Der wahrgenommene zeichnerische Abstand hängt stark von der Planetenkonstellation untereinander und von der Drehung des Sonnensystems um x/y ab.
+                                    Daher ist dieser Abstand hier einstellbar.</p>
+
+                                <p>&#8226;&nbsp;<strong>Abstand der äußeren Planeten untereinander</strong></p>
+                                <p class="innerParagraph">Die Abstände der äußeren Planeten sind nicht maßstabsgerecht dargestellt, weil sonst die inneren Planeten kaum erkennbar wären.
+                                    Der wahrgenommene zeichnerische Abstand hängt stark von der Planetenkonstellation untereinander und von der Drehung des Sonnensystems um x/y ab.
+                                    Daher ist dieser Abstand hier einstellbar.</p>
+
+                                <p>&#8226;&nbsp;<strong>Vergrößerungsfaktor Mondorbit</strong></p>
+                                <p class="innerParagraph">Der Mondorbit wird stark vergrößert dargestellt, weil er sonst nicht erkennbar wäre. Über die Einstellung wird der Vergößerungsfaktor vorgegeben.</p>
+
+                                <p>&#8226;&nbsp;<strong>Blickrichtungslinienlänge</strong></p>
+                                <p class="innerParagraph">Ist die Linie der <i>Blickrichtung vom eigenen Standort Richtung Süden</i>. Sie dreht sich mit der Erddrehung und zeigt zur Mittagszeit (Zenit) genau in Richtung der Sonne, die dann im Süden steht.
+                                    Die Einstellung legt die Länge der Linie fest</p>
+
+                                <p>&#8226;&nbsp;<strong>Tierkreismodus</strong></p>
+                                <p class="innerParagraph"><i>Tropischer</i> Tierkreis: wird in der westlichen Astrologie verwendet, das Sternzeichen Widder beginnt immer am Frühlingspunkt.</p>
+                                <p class="innerParagraph"><i>Siderischer</i> Tierkreis: wird in der indischen Astrologie verwendet. Zeigt die astronomisch richtige Position
+                                    der Tierkreiszeichen an und ist derzeit um 22.85 Grad gegenüber dem Frühlingspunkt verdreht.</p>
+
+                                <p>&#8226;&nbsp;<strong>Viewporthöhe für die Grafik</strong></p>
+                                <p class="innerParagraph">Festlegung der <strong>Bildhöhe</strong> der Sonnensystemdarstellung. In erster Linie für das <strong>Handy</strong> gedacht,
+                                    um das Sonnensystem möglichst formatfüllend anzuzeigen.</p>
+                            </article>
+
+                            <article>
+                                <p><strong>Weitere Schaltflächen:</strong></p>
+                                <table class="btnTbl">
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokResetToSaved1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="16px"></td>
+                                    <td class="btnTblCol2">Zurücksetzen auf Programmstartwerte. (Drehung, Verschiebung usw.)</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokResetToDefault1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="16px"></td>
+                                    <td class="btnTblCol2">Zurücksetzen auf Programmstandardwerte (nur Rotation)</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokTopView1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Draufsicht auf das Sonensystem</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokSideView1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Seitenansicht des Sonensystems</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokShowZodiac1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Anzeige des Tierkreises. Tropisch/Siderisch, je nach Einstellung</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokShowPolar1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Anzeige der Polarlinien von der Sonne bzw. Erde zu den Planeten</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokShowScaleOfDegrees1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Anzeige einer Gradeinteilung im Tierkreis. Beim ersten Klick beträgt die Teilung 5 Grad beim zweiten 1 Grad und beim dritten wird die Teilung
+                                        wieder ausgeblendet. Hinweis: diese Einstellung wird nicht gespeichert.</td>
+                                  </tr>
+
+                                </table>
+
+                            </article>
+
+                            <article>
+                                <h2>Geozentrische Ansicht</h2>
+                                <p>Die geozentrische Ansicht übernimmt, mit Ausnahme der horizontalen/vertikalen Verschiebung, des zuletzt dargestellten Planeten, des Abstands zu den äußeren Planeten
+                                     und der Seitenränder die Einstellungen der heliozentrischen Ansicht.</p>
+                                <p>Die Entfernungen der Himmelskörper Sonne, Merkur, Venus und Mars zur Erde sind maßstabsgerecht, die der äußeren Planeten werden in einem festen Abstand gezeichnet.</p>
+                            </article>
+
+                            <article>
+                                <h2>Topozentrische Ansicht</h2>
+                                <p>Ein Klick auf das Zahnradsymbol über dem Mondsymbol zeigt eine Auswahlbox für die beiden Einstellungen <i>Hintergrundfarbe</i> und <i>Lotlinienfarbe</i> an.</p>
+                            </article>
+
+                            <article>
+                                <h2>Einstellungen</h2>
+                                <p>Hier ist u.a. der <strong>eigene Standort</strong> mit Längen- und Breitengrad einzutragen. Der Standort ist u.A. Voraussetzung für die topografische Darstellung
+                                    und die Berechnung der Mondphasen.</p>
+                                <p>Zur Änderung der Werte in den Heliozentrischen Einstellungen steht entweder ein <i>Numeric-Up-Down</i> oder ein <i>Schieberegler</i> zur Verfügung. Welches Conrol
+                                    verwendet werden soll, wird hier eingestellt.</p>
+
+                                <table class="btnTbl btnTblTopSpace btnTblBottomSpace">
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Spreichern</td>
+                                    <td class="btnTblCol2">Beim Speichern der Einstellungen legt der Browser die Werte an einen browserspezifischen Ort im Dateisystem ab. Je nach
+                                        Browser können die Speicherorte selbst zweier Tabs mit der Sonnensystemdarstellung unterschiedlich sein.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Löschen</td>
+                                    <td class="btnTblCol2">Die Einstellungen werden gelöscht und das Sonnensystem wird mit den programminternen Defaultwerten neu gezeichnet.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">In Zwischenablage kopieren</td>
+                                    <td class="btnTblCol2">Die Einstellungen werden zur weiteren Verwendung in die Zwischenablage kopiert.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Als Datei speichern ...</td>
+                                    <td class="btnTblCol2">Die Einstellungen werden unter dem Namen <i>SolarSystemWebSettings.json</i> als Datei im Downloadverzeichnis abgelegt.
+                                        Damit lassen sich die Einstellungen sichern z.B. bei einem Browserwechsel</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Importieren</td>
+                                    <td class="btnTblCol2">Es ist die Datei mit den zu importierenden Einstellungen auszuwählen.</td>
+                                  </tr>
+                                </table>
+                            </article>
+
+                            <article>
+                                <h2>Log</h2>
+                                <p>In diesem Tab werden die Programmausgaben aufgelistet und ist in erster Linie für Entwicklungsarbeiten gedacht. Die Ausgabe ist in zwei Teile gegliedert. Beim ersten
+                                    Start werden die Ausgaben in einen eigenen Bereich geschrieben, der während der Programmlaufzeit erhalten bleibt. D.h. Beim Löschen des Inhalts (Clear Buffer)
+                                    werden nur die laufenden Einträge gelöscht, der Startlog bleibt erhalten.
+                                </p>
+                                <p>Die SVG-Inhalte wie die helio-, geo- und topozentrische Zeichnungen können z.B. zur Weiterverwendung in die Zwischenablage kopiert werden.</p>
+                                <p>Die beiden Checkboxen <i>Details für onTopoBody_Click</i> und <i>Details für CalculateSpaceForBodyLettering</i> sind nur für die Programmentwicklung verwendbar.</p>
+                                <p>&nbsp;</p>
+                            </article>
+
+                            <article>
+                                <h2>Textfeldtabelle</h2>
+                                <p>Die Textfeldtabelle enthält für die Sonne, die Erde und den Mond die aktuellen Werte für den Tag/Uhrzeit. Die Felder für die Erde und den Mond
+                                   werden jede Minute aktualisiert</p>
+                                <p>Inhalt der einzelnen Felder:</p>
+                                <table class="btnTbl btnTblTopSpace btnTblBottomSpace">
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Sonne, Feld1</td>
+                                    <td class="btnTblCol2">Zeit des Sonnenaufgangs mit der zivilen Dämmerungszeit in Klammern, dem Azimut in Grad sowie die Kompassrichtung</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Sonne, Feld2</td>
+                                    <td class="btnTblCol2">Die Uhrzeit für den höchsten Sonnenstand (Zenit, Mittag), die Altitude in Grad und die Anzahl der Sonnenstunden</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Sonne, Feld3</td>
+                                    <td class="btnTblCol2">Zeit des Sonnenuntergangs mit der zivilen Dämmerungszeit in Klammern, dem Azimut in Grad sowie die Kompassrichtung</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Erde Feld1</td>
+                                    <td class="btnTblCol2">Winkel der Blickrichtungsline vom eingenen Standort zur Sonne</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Erde Feld2</td>
+                                    <td class="btnTblCol2">Winkel der Polarkoordinaten der Erde im heliozentrischen System</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Erde Feld3</td>
+                                    <td class="btnTblCol2">Entfernung der Erde zur Sonne in km. Bei zunehmender Entfernung zeigt der Pfeil nach oben bei abnehmender nach unten</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Mond Feld1</td>
+                                    <td class="btnTblCol2">Winkel zur Sonne und beleuchteter Anteil</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Mond Feld2</td>
+                                    <td class="btnTblCol2">Aktueller Azimut und Altitude in Grad sowie die Kompassrichtung</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Mond Feld2</td>
+                                    <td class="btnTblCol2">Mondauf- bzw. Monduntergangszeit, falls vorhanden</td>
+                                  </tr>
+                                </table>
+                                <p>&nbsp;</p>
+                            </article>
+
+                            <hr id="idUserManualEn" />
+
+                            <header>
+                              <h2>User manual</h2>
+                            </header>
+
+                            <article>
+                                <h3>Navigation Bar</h3>
+                                <div>
+                                    <svg width="595px" height="18px" viewBox="0, 0, 595, 18" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <rect x="0" y="1" width="85" height="16" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <text fill="white" font-size="12" font-weight="bold" x="3" y="13">Heliocentric</text>
+                                        <g stroke="dimgray" stroke-width="1" fill="lightgray">
+                                            <rect x="85" y="1" width="85" height="16"></rect>
+                                            <rect x="170" y="1" width="85" height="16"></rect>
+                                            <rect x="255" y="1" width="85" height="16"></rect>
+                                            <rect x="340" y="1" width="85" height="16"></rect>
+                                            <rect x="425" y="1" width="85" height="16"></rect>
+                                            <rect x="510" y="1" width="85" height="16"></rect>
+                                        </g>
+                                        <g font-size="12" font-weight="bold">
+                                            <text x="95" y="13">Geocentric</text>
+                                            <text x="175" y="13">Topocentric</text>
+                                            <text x="275" y="13">List of Days</text>
+                                            <text x="370" y="13">Info</text>
+                                            <text x="430" y="13">Settings</text>
+                                            <text x="540" y="13">Log</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <table class="btnTbl btnTblTopSpace btnTblBottomSpace">
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Heliocentric</td>
+                                    <td class="btnTblCol2">In the heliocentric representation, the Sun is at the center</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Geocentric</td>
+                                    <td class="btnTblCol2">In the geocentric representation, the Earth is placed at the center</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Topocentric</td>
+                                    <td class="btnTblCol2">The topocentric view shows the positions of the planets relative to one's own location</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">List of days</td>
+                                    <td class="btnTblCol2">The daily list displays the sunrise and sunset times, moon phase etc.</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Info</td>
+                                    <td class="btnTblCol2">Tabels for planet positions, planet properties etc.</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Settings</td>
+                                    <td class="btnTblCol2">Main settings eg own location</td>
+                                  </tr>
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Log</td>
+                                    <td class="btnTblCol2">Internal program messages eg. for debuging purposes</td>
+                                  </tr>
+                                </table>
+                            </article>
+
+                            <article>
+                                <h3>Bar below the navigation bar</h3>
+                                <div>
+                                    <svg width="550px" height="20px" viewBox="0, 0, 550, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <rect x="4" y="6" width="17" height="8" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <rect x="5" y="7" width="14" height="3" stroke="none" stroke-width="0" fill="limegreen"></rect>
+                                        <rect x="5" y="11" width="7" height="3" stroke="none" stroke-width="0" fill="magenta"></rect>
+                                        <text fill="blue" font-size="13" font-weight="bold" x="25" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                        <text font-size="13" x="320" y="15">Wintersonnenwende 21.12.2026, 21:50:22</text>
+                                    </svg>
+                                </div>
+								<p>The bar below the navigation bar displays, among other things, the <b>date/time field</b> (left-aligned),
+									the <b>info field</b> (right-aligned), as well as additional fields for settings and for selecting a time span
+									or a specific point in time.</p>
+								<p>Clicking on a <b>zodiac symbol</b> or on the labels for <b>WSW</b>, <b>SSW</b>, <b>TNG</b>, <b>FP</b>, <b>A</b>
+								   (apogee), or <b>P</b> (perigee) will display a note in the info field. In the topocentric view, clicking on a
+									planet's name will show the azimuth and altitude angles in the info field.</p>
+                            </article>
+
+                            <article>
+                                <h4>Update interval display</h4>
+                                <div>
+                                    <svg width="80px" height="20px" viewBox="0, 0, 80, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <rect x="4" y="6" width="17" height="8" stroke="dimgray" stroke-width="1" fill="gray"></rect>
+                                        <rect x="5" y="7" width="14" height="3" stroke="none" stroke-width="0" fill="limegreen"></rect>
+                                        <rect x="5" y="11" width="7" height="3" stroke="none" stroke-width="0" fill="magenta"></rect>
+                                        <text fill="blue" font-size="13" font-weight="bold" x="25" y="15">Di 10. ...</text>
+                                    </svg>
+                                </div>
+
+                                <p>The top bar shows the time remaining until the planetary positions are updated (at the start of the next minute).
+									The bottom bar shows the time remaining until the solar system is redrawn. Depending on the settings,
+									this duration is between 1 and 5 minutes.</p>
+                            </article>
+
+                            <article>
+                                <h4>Date and time field</h4>
+                                <p>The date/time field is updated every minute</p>
+
+                                <div>
+                                    <svg width="210px" height="20px" viewBox="0, 0, 210, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <text fill="blue" font-size="13" font-weight="bold"x="5" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <svg width="414px" height="20px" viewBox="0, 0, 414, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <text fill="magenta" font-size="13" font-weight="bold"x="5" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                        <g stroke="dimgray" stroke-width="1" fill="white">
+                                            <rect x="205" y="3" width="20" height="14"></rect>
+                                            <rect x="230" y="3" width="60" height="14"></rect>
+                                            <rect x="295" y="3" width="20" height="14"></rect>
+                                            <rect x="320" y="5" width="10" height="10"></rect>
+                                            <rect x="340" y="3" width="65" height="14"></rect>
+                                        </g>
+                                        <g font-size="12" font-weight="bold">
+                                            <text x="212" y="13">&#x2039;</text>
+                                            <text x="245" y="14">1 Tag</text>
+                                            <text x="303" y="13">&#x203A;</text>
+                                            <text x="322" y="13">&#x2713;</text>
+                                            <text x="343" y="14">Zeitspanne</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <svg width="430px" height="20px" viewBox="0, 0, 430, 20" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="background:#c8c8c8">
+                                        <text fill="magenta" font-size="13" font-weight="bold"x="5" y="15">Di 10. Nov 2026, 08:43:37 +1, W46</text>
+                                        <g stroke="dimgray" stroke-width="1" fill="white">
+                                            <rect x="205" y="3" width="140" height="14"></rect>
+                                            <rect x="360" y="3" width="60" height="14""></rect>
+                                        </g>
+                                        <g font-size="12" font-weight="bold">
+                                            <text x="210" y="14">&#x036E;&#xa0;20&#xa0;26&#xa0;&#x036E;&#xa0;&#xa0;Nov&#xa0;&#x036E;&#xa0;&#xa0;7&#xa0;&#x036E;&#xa0;&#xa0;&#xa0;&#x036E;&#xa0;17:50&#xa0;&#x036E;</text>
+                                            <text x="365" y="14">Zeitpunkt</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+								<p>Clicking on the <strong>date field</strong> opens a selection box containing arrow buttons, a checkbox for automatic forward/backward navigation, and
+									another selection box for choosing between a <i>time span</i> and a <i>specific point in time</i>. The <i>time span</i> options include 5 min, 15 min,
+									1 hour, 1 day, 1 week, 1 month, and 1 year.</p>
+                                <p>The date field is displayed in <i>magenta</i> and the planetary positions or drawing are no longer automatically updated.</p>
+								<p>When <strong>selecting a time span</strong>, the arrow keys are used to add it to or subtract it from the current time. If the checkbox
+									is selected, the action corresponding to the last-pressed arrow key will be automatically repeated approximately every second.
+									The display will be updated accordingly.</p>
+								<p>When <strong>selecting a point in time</strong>, you can choose the desired date and time. The display will be updated accordingly.</p>
+								<p>Clicking the <strong>date field</strong> again resets the selection to the current date, and the drawing is updated accordingly.</p>
+                            </article>
+
+                            <article>
+                                <h2>Heliocentric View</h2>
+                                <h3>Button Settings</h3>
+                                <img id="idDokSettings2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="16px">
+                                <p>Clicking the <strong>Settings</strong> button replaces the date/time field with a selection box.
+									With the exception of the x/y offset, the most recently displayed planet, the distance to the outer planets,
+									and the page margins, these	settings also apply to the geocentric view.</p>
+
+                                <p>Notes on settings that are not self-explanatory:</p>
+
+                                <p>&#8226;&nbsp;<strong>Distance to the outer planets</strong></p>
+                                <p class="innerParagraph">Since the actual distances between the outer and inner planets are very large, yet all planets must fit
+									within the representation, an additional gap can be inserted between Mars and Jupiter to at least visually separate the outer
+									planets from the inner ones. The perceived distance in the drawing depends significantly on the relative configuration of the
+									planets and the rotation of the solar system around the x/y-axes. For this reason, this distance is adjustable here.</p>
+
+                                <p>&#8226;&nbsp;<strong>Distance between the outer planets</strong></p>
+                                <p class="innerParagraph">The distances of the outer planets are not shown to scale, as the inner planets would otherwise be barely
+									visible. The perceived distance in the drawing depends significantly on the relative configuration of the planets and the rotation
+									of the solar system around the x/y axes. For this reason, this distance can be adjusted here.</p>
+
+                                <p>&#8226;&nbsp;<strong>Magnification factor for lunar orbit</strong></p>
+                                <p class="innerParagraph">The lunar orbit is shown greatly enlarged, as it would otherwise not be visible. The magnification factor
+									can be specified via the settings.</p>
+
+                                <p>&#8226;&nbsp;<strong>Line length in the direction of view</strong></p>
+                                <p class="innerParagraph">This is the line representing the <i>direction of view from one's own location toward the south</i>.
+									It rotates along with the Earth's rotation and, at midday (zenith), points exactly toward the Sun, which is then positioned
+									in the south. This setting determines the length of the line.</p>
+
+                                <p>&#8226;&nbsp;<strong>Zodiac mode</strong></p>
+                                <p class="innerParagraph"><i>Tropical</i> zodiac: used in Western astrology; the zodiac sign Aries always begins at the vernal equinox.</p>
+                                <p class="innerParagraph"><i>Sidereal</i> zodiac: used in Indian astrology. It indicates the astronomically accurate positions of the
+									zodiac signs and is currently shifted by 22.85 degrees relative to the vernal equinox.</p>
+
+                                <p>&#8226;&nbsp;<strong>Viewport height for the graphic</strong></p>
+                                <p class="innerParagraph">Determination of the <strong>image height</strong> of the solar system representation. Primarily intended
+								for mobile phones, to display the solar system in as much format as possible.</p>
+                            </article>
+
+                            <article>
+                                <p><strong>Additional buttons:</strong></p>
+                                <table class="btnTbl">
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokResetToSaved2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="16px"></td>
+                                    <td class="btnTblCol2">Reset to program default values. (Rotation, displacement, etc.)</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokResetToDefault2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="16px"></td>
+                                    <td class="btnTblCol2">Reset to program defaults (rotation only)</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokTopView2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Top-down view of the solar system</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokSideView2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Side view of the solar system</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokShowZodiac2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Display of the zodiac. tropical/sidereal, depending on the setting</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokShowPolar2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Display of the polar lines from the Sun or Earth to the planets</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1"><img id="idDokShowScaleOfDegrees2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=" height="14px"></td>
+                                    <td class="btnTblCol2">Display of a degree scale on the zodiac. The first click sets the scale to 5-degree increments, the second click to 1-degree increments, and the third click hides the scale again.
+									Note: this setting is not saved.</td>
+                                  </tr>
+
+                                </table>
+
+                            </article>
+
+                            <article>
+                                <h2>Geocentric View</h2>
+                                <p>With the exception of the horizontal/vertical displacement of the most recently displayed planet, the distance to the outer planets, and the page margins, the geocentric
+									view adopts the settings of the heliocentric view.</p>
+                                <p>The distances of the celestial bodies — the Sun, Mercury, Venus, and Mars — from the Earth are shown to scale, while the distances of the outer planets are depicted at
+									a fixed interval.</p>
+                            </article>
+
+                            <article>
+                                <h2>Topocentric View</h2>
+                                <p>Clicking the gear icon above the moon icon displays a selection box for the two settings: <i>background color</i> and <i>plumb line color</i>.</p>
+                            </article>
+
+                            <article>
+                                <h2>Settings</h2>
+                                <p>Here, you must enter details such as your <strong>current location</strong>, including its latitude and longitude. This location information is required for features
+									such as the topographical display and the calculation of moon phases.</p>
+                                <p>To change the values ​​in the heliocentric settings, either a <i>numeric up-down</i> control or a <i>slider</i> is available. You can specify here which control
+									should be used.</p>
+
+                                <table class="btnTbl btnTblTopSpace btnTblBottomSpace">
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Save</td>
+                                    <td class="btnTblCol2">When settings are saved, the browser stores the values ​​in a browser-specific location within the file system. Depending on the browser, the
+										storage locations for two different tabs displaying the solar system may even differ from one another.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Remove</td>
+                                    <td class="btnTblCol2">The settings will be cleared, and the solar system will be redrawn using the program's default values.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Copy to clipboard</td>
+                                    <td class="btnTblCol2">The settings are copied to the clipboard for further use.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Save to file ...</td>
+                                    <td class="btnTblCol2">The settings are saved as a file named <i>SolarSystemWebSettings.json</i> in your downloads folder.
+										This allows you to back up your settings—for example, when switching to a different browser.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Import</td>
+                                    <td class="btnTblCol2">The file containing the settings to be imported must be selected.</td>
+                                  </tr>
+                                </table>
+                            </article>
+
+                            <article>
+                                <h2>Log</h2>
+                                <p>This tab displays program output and is primarily intended for development purposes. The output is divided
+									into two sections. Upon initial startup, the output is written to a dedicated area that persists for the
+									duration of the program's execution. This means that when the content is cleared ("Clear Buffer"), only
+									the current entries are removed, while the initial startup log remains intact.
+                                </p>
+                                <p>SVG content, such as heliocentric, geocentric, and topocentric drawings, can be copied to the clipboard for
+									further use./p>
+                                <p>The two checkboxes <i>Details for onTopoBody_Click</i> and <i>Details for CalculateSpaceForBodyLettering</i>
+									are intended solely for use during program development.</p>
+                                <p>&nbsp;</p>
+                            </article>
+
+                            <article>
+                                <h2>Text field table</h2>
+                                <p>The text field table contains the current values ​​for the day/time for the Sun, the Earth, and the Moon.
+									The fields for the Earth and the Moonare updated every minute.</p>
+                                <p>Content of the individual fields:</p>
+                                <table class="btnTbl btnTblTopSpace btnTblBottomSpace">
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Sun, field 1</td>
+                                    <td class="btnTblCol2">Sunrise time, with the civil twilight period in parentheses, the azimuth in degrees, and the compass direction</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Sun, field 2</td>
+                                    <td class="btnTblCol2">The time of the sun's highest position (zenith, midday), the altitude in degrees, and the number of hours of sunshine</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Sun, field 3</td>
+                                    <td class="btnTblCol2">Sunset time, with the civil twilight period in parentheses, the azimuth in degrees, and the compass direction</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Earth, field 1</td>
+                                    <td class="btnTblCol2">Angle of the line of sight from one's own location to the sun</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Earth, field 2</td>
+                                    <td class="btnTblCol2">Angle of the Earth's polar coordinates in the heliocentric system</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Earth, field 3</td>
+                                    <td class="btnTblCol2">Distance from the Earth to the Sun in km. The arrow points upward when the distance increases, and downward when it decreases.</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Moon, field 1</td>
+                                    <td class="btnTblCol2">Angle to the sun and illuminated portion</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Moon, field 2</td>
+                                    <td class="btnTblCol2">Current azimuth and altitude in degrees, as well as the compass direction</td>
+                                  </tr>
+
+                                  <tr class="btnTblRow">
+                                    <td class="btnTblCol1">Moon, field 2</td>
+                                    <td class="btnTblCol2">Moonrise or moonset time, if applicable</td>
+                                  </tr>
+                                </table>
+                                <p>&nbsp;</p>
+                            </article>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Einstellungen -->
+                    <div id="IdDivSettings" class="containerSettings">
+
+                        <table class="settingsTable">
+
+                          <tr>
+                            <td>Standort, Adresse</td>
+                            <td class="settingsCol">
+                                <input type="text" id="idObserverAdress" size="50" required></input>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Breitengrad (Latitude)</td>
+                            <td class="settingsCol">
+                                <input type="text" id="idObserverLatitude" min="-89" max="89" size="8" value="0" required></input>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Längengrad (Longitude)</td>
+                            <td class="settingsCol">
+                                <input type="text" id="idObserverLongitude" min="-180" max="180" size="8" value="0" required></input>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Schriftgröße Datum/Zeit</td>
+                            <td class="settingsCol">
+                                <select id="idSelectedFontSizeLabel">
+                                    <option value="10px">10px</option>
+                                    <option value="11px">11px</option>
+                                    <option value="12px">12px</option>
+                                    <option value="13px">13px</option>
+                                    <option value="14px">14px</option>
+                                    <option value="15px">15px</option>
+                                    <option value="16px">16px</option>
+                                </select>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Schriftgröße Textfelder</td>
+                            <td class="settingsCol">
+                                <select id="idSelectedFontSizeTextfields">
+                                    <option value="10px">10px</option>
+                                    <option value="11px">11px</option>
+                                    <option value="12px">12px</option>
+                                    <option value="13px">13px</option>
+                                    <option value="14px">14px</option>
+                                    <option value="15px">15px</option>
+                                    <option value="16px">16px</option>
+                                </select>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Schriftgröße Tagesliste</td>
+                            <td class="settingsCol">
+                                <select id="idSelectedFontSizeDayList">
+                                    <option value="10px">10px</option>
+                                    <option value="11px">11px</option>
+                                    <option value="12px">12px</option>
+                                    <option value="13px">13px</option>
+                                    <option value="14px">14px</option>
+                                    <option value="15px">15px</option>
+                                    <option value="16px">16px</option>
+                                </select>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Neuzeichnen der Sonnensysteme</td>
+                            <td class="settingsCol">
+                                <select id="idSelectedRedrawInterval">
+                                    <option value="1">jede Minute</option>
+                                    <option value="2">alle zwei Minuten</option>
+                                    <option value="3">alle drei Minuten</option>
+                                    <option value="4">alle vier Minuten</option>
+                                    <option value="5">alle fünf Minuten</option>
+                                </select>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                          <tr>
+                            <td>Helio-Einstellungen</td>
+                            <td class="settingsCol">
+                                <select id="idSelectedUsedEditControl">
+                                    <option value="1">Werteänderung über Schieberegler</option>
+                                    <option value="2">Werteänderung über Numeric-Up-Down</option>
+                                </select>
+                            </td>
+                            <td></td>
+                          </tr>
+
+                        </table>
+
+                        <button class="saveSettingsButton" onclick="onButtonSaveSettings_Click(this)">Einstellungen speichern</button>
+
+
+                        <div>
+                            <button id="idBtnRemoveSettings" class="saveSettingsButtonOther">Einstellungen löschen</button>
+                        </div>
+
+                        <div>
+                            <button class="saveSettingsButtonOther" onclick="onButtonCopySettingsToClipboard_Click(this)">Einstellungen in die Zwischenablage kopieren</button>
+                        </div>
+
+                        <div>
+                            <button class="saveSettingsButtonOther" onclick="onButtonDownloadSettings_Click(this)">Einstellungen als Datei in das Downloadverzeichnis exportieren</button>
+                            <label id="idSettingsFileName" class="saveSettingsEtc"></label>
+                        </div>
+
+                        <div>
+                            <label class="saveSettingsEtc">Einstellungen aus Datei importieren</label>
+                            <input type="file" id="idInputSettingsFileName" class="saveSettingsEtc" accept=".txt, .json" onchange="onInputFilename_Change(this)"></input>
+                        </div>
+
+                        <a id="idDownloadLink" href="" download="" style="display: none;"></a>
+
+                    </div>
+
+
+                    <!-- Debug-Info -->
+                    <div id="IdDivLog">
+                        <div class="logGrid">
+
+                            <!-- Die erste Row ist für die Funtionselemente -->
+                            <div class="logGridFirstRow">
+                                <label class="logLabel" for="idChkStopDebugOutput">Stop Output</label>
+                             	<input type="checkbox" id="idChkStopDebugOutput" class="logCheckbox"></input>
+                             	<button class="logButtons" data-arg1='LogClearBuffer' onclick="onButtonsLogPage_Click(this)">Clear Buffer</button>
+                             	<button class="logButtons" data-arg1='LogSetBufferSize' onclick="onButtonsLogPage_Click(this)">Set Buffer Capacity</button>
+
+                                <!-- <span class="space20px"></span> -->
+
+                                <div class="numUpDownContainer space15px">
+                                  <button class="numUpDownButton" commandfor="idDebugBufferSize" command="--decrement"> - </button>
+                                 	<input type="number" id="idDebugBufferSize" class="numUpDownInput" min="20" max="1000" step="10" value="200"></input>
+                                  <button class="numUpDownButton" commandfor="idDebugBufferSize" command="--increment"> + </button>
+                                </div>
+
+                                <button class="logButtons" data-arg1='CopyToClipboard' onclick="onButtonsLogPage_Click(this)">In Zwischenablage kopieren</button>
+
+                                <select id="idSelectSource" class="selectOther space10px">
+                                    <option value="1">Debut-Output</option>
+                                    <option value="2">SVG Helio</option>
+                                    <option value="3">SVG Topo</option>
+                                    <option value="4">SVG Geo</option>
+                                    <option value="5">SVG ToScale</option>
+                                </select>
+                            </div>
+
+                            <div class="logGridSecondRow">
+                                <label class="logLabel" for="idChkDebugTopo1">Details für onTopoBody_Click</label>
+                             	<input type="checkbox" id="idChkDebugTopo1" class="logCheckbox" onchange="onDebugTopo_Change(this)"></input>
+
+                              <label class="logLabel" for="idChkDebugTopo2">Details für CalculateSpaceForBodyLettering</label>
+                             	<input type="checkbox" id="idChkDebugTopo2" class="logCheckbox" onchange="onDebugTopo_Change(this)"></input>
+                            </div>
+
+                            <!-- Die zweite Row ist für das Textfeld -->
+                            <div class="logGridThirdRow">
+                                <textarea id="idDebugTextArea" rows="20"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Dialoge -->
+        <section id="idDialogYesNo">
+            <dialog class="modal dialogYesNo">
+       	        <div class="modalInner">
+       	            <div class="modalBody">
+       	                <p id="idDialogYesNoLettering1" data-arg="line1"></p>
+       	                <p id="idDialogYesNoLettering2" data-arg="line2"></p>
+       	            </div>
+       	            <footer class="dialogYesNoFooter">
+       	                <button type="button" class="dialogYesNoButton confirmButton" value="confirm">Ja</button>
+       	                <button type="button" class="dialogYesNoButton cancelButton" value="cancel">Nein</button>
+       	            </footer>
+       	        </div>
+       	    </dialog>
+        </section>
+
+        <section id="idDialogMsg">
+            <dialog class="dialogMsg">
+       	        <div class="modalInner">
+       	            <div class="modalBody">
+       	                <p id="idDialogMsgLettering1" data-arg="line1"></p>
+       	                <p id="idDialogMsgLettering2" data-arg="line2"></p>
+       	            </div>
+       	            <footer class="dialogMsgFooter">
+       	                <button type="button" class="dialogMsgButton confirmButton" value="confirm">Ok</button>
+       	            </footer>
+       	        </div>
+       	    </dialog>
+        </section>
+
+
+	<script type="text/javascript" src="scripts/astronomy.browser.min.js"></script>
+    <script type="text/javascript" src="scripts/point3d.js"></script>
+    <script type="text/javascript" src="scripts/ssw_images.js"></script>
+    <script type="text/javascript" src="scripts/ssw_config.js"></script>
+    <script type="text/javascript" src="scripts/ssw_classes.js"></script>
+    <script type="text/javascript" src="scripts/ssw_drawings.js"></script>
+    <script type="text/javascript" src="scripts/ssw_helio.js"></script>
+    <script type="text/javascript" src="scripts/ssw_topo.js"></script>
+    <script type="text/javascript" src="scripts/ssw_geo.js"></script>
+    <script type="text/javascript" src="scripts/ssw_other.js"></script>
+    <script type="text/javascript" src="scripts/ssw_main.js"></script>
+
+</body>
+</html>

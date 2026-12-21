@@ -1,0 +1,194 @@
+--- SolarSystemWeb ------------------------------------------------------------
+
+v3.1.0 vom 11.12.2026
+
+ - Fehler bei der Positionierung der Blickrichtungslinie bei manueller Änderungen
+   der Zeit behoben.
+ - Fehler in der Funktion getFormatedDate() behoben. Die formatierte Zeit wurde
+   von m_localTimeStamp und nicht von der übergebenen Zeit ermittelt.
+ - Heliozentrische Ansicht:
+   - Die Abstände der äußeren Planeten sind über die Einstellungen änderbar. Je
+     nach perspektivischer Ansicht liegen sonst die Planeten zu eng beieinander.
+ - Helio- und Geozentrische Ansicht:
+   - Die Achsen des Koordinatensystems werden, wenn der Tierkreis nicht dargestellt
+     wird, nur bis zum Erd- bzw. Sonnenorbit gezeichnet.
+   - Alle Tierkreiszeichensymbole ausgetauscht, weil ich nicht sicher bin, ob da
+     Copyrights drauf waren. Die neuen Symbole stammen aus dem Google-Font "Noto
+     Sans Symbols". Über FontForge die einzelnen Zeichen im SVG-Format exportiert.
+   - Befindet sich der Planet aus Sicht des eigenen Standorts unterhalb des Horizonts,
+     wird ein kleiner Punkt dem Planetennamen vorangestellt.
+ - Geozentrische Ansicht:
+   - Fehler in der Funktion calculateDrawingDimensionGeo() behoben: m_maxDistanceGeo
+     ist nicht automatisch die des zuletzt darzustellenden Planeten.
+   - Eine kleine Tabelle der Planetenpositionen in ihren Tierkreiszeichen am linken
+     Rand aufgenommen.
+ - In der gezoentrischen Postionstabelle die Entfernung zur Erde aufgenommen und
+   nach aufsteigender Entfernung zur Erde sortiert.
+ - Im Div für die Auswahl einer Zeitspanne und den Pfeiltasten eine Checkbox hinzu-
+   gefügt. Ist die Checkbox abgehakt, wird der Vorgang der zuletzt gedrückten Pfeil-
+   taste automatisch ca. jede Sekunde wiederholt. Damit lässt sich eine dynamische
+   Änderung in der Planetenkonstellation bequem anzeigen.
+ - Im Info-Tab einen Eintrag der die nächsten drei Sonnenfinsternisse anzeigt, auf-
+   genommen, sowie eine Positionstabelle für die Sonne zu den Sonnenwenden und Tag/
+   Nachgleichen.
+ - Zur Änderung der Werte in den Heliozentrischen Einstellungen kann, wie bisher,
+   ein Numeric-Up-Down oder ein Schieberegler (Slider) verwendet werden.
+   Die Auswahl zwischen Numeric-Up-Down und dem Schieberegler erfolgt im Kartei-
+   kartenreiter Einstellungen.
+ - Die Bedienungsanleitung in Englisch an die deutsche angefügt.
+
+
+
+v3.0.0 vom 14.11.2026
+
+ - Geozentrische Ansicht implementiert. Alle Eigenschaften, wie z.B. Drehwinkel,
+   Farben usw. werden aus der Konfiguration der heliozentrischen Ansicht über-
+   nommen. Systemwerte, wie z.B. die nichtmaßstäblichen Planetenabstände und die
+   Plantendurchmesser für die Darstellung, haben einen eigenen Bereich in der
+   Konfiguration.
+ - Für die Berechnung der schiefwinkligen Projektion (point3d.js) werden keine
+   Verschiebungswerte mehr für x- und y-Richtung übergeben, damit die geoentri-
+   sche Ansicht nicht verschoben dargestellt wird. Statt dessen erfolgt die Ver-
+   schiebung über einen Transform-Translate im svg-Tag der heliozentrischen
+   Darstellung. Die Seitenränder in der geozentrischen Darstellung sind fix.
+ - Alle Funktionen, die ein Grafikobjekt wie z.B. die Planeten, das Koordinaten-
+   system, den Tierkreis usw. erstellen von der ssw_helio.js in die neue jascript-
+   Datei ssw_drawings.js ausgelagert. Alle Funktionen so angepasst, dass sie sowohl
+   von der helio- als auch von der geozentrschen Ansicht verwendet werden können.
+ - Alle sonstigen Funktionen von der ssw_helio.js in die neue jascript-Datei
+   ssw_other.js ausgelagert.
+ - Die Blickrichtungslinienlänge kann über die Einstellungen in der heliozentrischen
+   Ansicht geändert werden (gilt somit auch für die geozentrische Darstellung).
+ - Funktion onTmMain_Tick() geändert. Die Planetenpositionen werden jede Minute
+   aktualisiert. Das Interval für das Neuzeichnen der Sonnensysteme (Helio und Geo)
+   kann über die Einstellungen in einem Bereich von einer bis fünf Minuten ausgewählt
+   werden. Die topozentrische Ansicht wird jede Minute aktualisiert, weil die
+   Dynamik und damit die Positionsänderungen größer sind.
+ - Updateindikator als Fortschrittsbalken vor dem Datumslabel eingefügt. Der Indikator
+   wird in der Timerroutine aktualisiert, wobei die Balkenlänge alle 5 Sekunden
+   angepasst wird und bei Erreichen der Updateperiode die volle Breite ausfüllt.
+ - Eine Bedienungsanleitung wird im Info-Tab angezeigt.
+
+
+v2.2.0 vom 25.10.2026
+
+ - Topozentrische Ansicht:
+   - Den Algoritmus zur Bestimmung der Planetentextpositionen von MayaTzolkin
+     portiert. Die Ergebnisse sind besser, als die bisherige Neuimmplementierung.
+     Weitere Verfeinerung bei bestimmten Konstellationen, wie z.B. drei Himmels-
+     körper auf einem Fleck.
+   - In der Konfiguration zwei Debug-Flags aufgenommen, die z.B. zusätzliche
+     Ausgaben bei der Textplazierung in den Log schreiben bzw. im Hintlabel
+     beim Anklicken eines Himmelskörpers anzeigen.
+   - In der rechten oberen Ecke ein Symbol zum Aufruf der Einstellungen auf-
+     genommen.
+   - In der Funktion GetBodyPositionsTopocentric() muss zusätzlich für die Erde
+     der HelioVector bestimmt werden, damit die Variable m_bodyListItemEarth
+     ebenfalls aktualisiert wird. Sonst werden die Textfelder für die Erde
+     in der topozentrischen Ansicht nicht aktualisiert.
+- Heliozentrische Ansicht:
+   - Beim Planet Saturn die Ellipsenbögen für die Ringe über die Klasse
+     Point3D berechnet und als Ringscheibe dargestellt. Die bisherigen ein-
+     fachen Ellipsen hatten den Planet da überdeckt, wo sie eigentlich hinter
+     dem Planeten sein sollten.
+   - Den Planeten Jupiter komplett neu erstellt. Die einzelnen Segmente als
+     Linienzug manuell erstellt und teilweise mit Farbverläufen versehen. Damit
+     benötige ich keine Filter mehr, wie beim letzten Entwurf.
+   - Die (Raster-)Images der Planeten Erde und Jupiter durch eine SVG-Zeichnung
+     ersetzt.
+- Die Einstellungen können gelöscht, in eine Textdatei exportiert, aus einer
+  Textdatei importiert und in die Zwischenablage kopiert werden.
+  Der Name der exportierten Datei ist "SolarSystemWebSettings.json" und befindet
+sich im Download-Verzeichnis.
+
+
+
+v2.1.0 vom 21.09.2026
+
+ - Fehler behoben: bei Änderung der Zeit (Zeitraum und Zeitpunkt) wurde das
+   geänderte Datum nicht im Main-Label angezeigt.
+ - Anpassung der ViewPort-Höhe des SVG-divs über ein NumericUpDown in den
+   Helio-Settings. Es betrifft zwar die gesammte Applikationshöhe, aber im
+   Karteikartenreiter "Einstellungen" wäre die Änderung erst wieder sichtbar,
+   beim Umschalten in die helio/topo-zentrische Ansicht.
+   Load- und Save-UserSettings() entsprechend angepasst.
+ - Karteikartenreiter "Tagesliste" implementiert. Die Tagesliste enthält die
+   Tage der zurückliegenden und der folgenden drei Woche(n) vom aktuellen Tag
+   aus gesehen.
+   Je Tag werden die Zeiten für den Sonnen- Auf/Mittag/Untergang, die Zeiten
+   für den Mond- Auf/Untergang, sowie ein Mondsymbol mit dem jeweiligen
+   Beleuchtungsgrad angezeigt.
+ - Css-Anweisungen in eigene Datei ausgelagert.
+ - Topozentrische Ansicht: den Algoritmus zur Bestimmung der Planetentextpo-
+   sitionen neu erstellt.
+ - Neue SVG-Zeichnung für die maßstabsgerechte Darstellung der Planetengrößen-
+   und Abstände in den Infobereich implementiert.
+ - Die SVG-Strings für Helio, Topo und ToScale können im Debugbereich in die
+   Zwischenablage kopiert werden.
+ - Soweit möglich alle Koordinatenangaben in den SVG-Strings auf zwei Nachkomma-
+   stellen begrenzt.
+
+v2.0.0 13.09.2026
+
+ - Topozentrische Ansicht hinzugefügt.
+ - Anzeige der Planetenpositionstabellen und der Planeteninfotabellen im
+   Karteikartenreiter "Info". Die Auswahl erfolgt über einen Select.
+
+
+v1.0.0 02.09.2026
+
+ - Html-Datei komplett neu erstellt. Strenge Trennung zwischen Struktur in html
+   und Style über css.
+ - Click-Eventhandler für die Special-Days aufgenommen. Beim Perigäum und Apogäum
+   ein Liniensegment gezeichnet, um den erdnächsten- bez. erdfernsten Punkt zur
+   Sonne besser erkennen zu können.
+ - Fehler in DrawObserverViewDirectionLine() behoben. Bei horizontaler bzw.
+   vertikaler Verschiebung der Zeichnung war die Linie nicht richtig.
+ - Einstellungen für die heliozentrische Ansicht über ein eigenes Panel, welches
+   dann an Stelle des Label-Panels angezeigt wird. Über eine Auswahlbox kann
+   das einzustellende Item (z.B. Rotation um X) ausgewählt werden. Anderungen
+   werden sofort angezeigt. Meine ursprüngliche Implementierung mit einen Seiten-
+   panel neben der Zeichnung habe ich verworfen.
+ - Zentrales Objekt für das Speichern im LocalStorage erstellt (userSettings).
+   Funktionen userSettingsLoad() und userSettingsSave() implementiert.
+ - Alle einzelnen Variablen, wie z.B. m_phiDegRotAxisX/Y/Z usw. für die vom Benutzer
+   änderbaren Werte, zentral im Objekt helioUserSettings zusammengefasst. Für
+   jeden Eintrag sind u.A. auch die Werte für Min, Max und Step abgelegt.
+ - Buttons am linken Zeichnungsrad für z.B. Draufsicht, Seitenansiht, Reset usw.
+   implementiert.
+ - Alle Logeinträge, die im Aufruf der Funktion onPageLoadComplete() entstehen
+   in einen eigenen Startlog abgelegt. Damit bleiben die beim Start evtl. an-
+   gezeigten Fehlermeldungen auch dann noch erhalten, wenn weitere Log-Nach-
+   richten angehängt werden.
+ - SVG kann als String in die Zwischenablage kopiert werden. Beim Versuch, die
+   Daten mit IncScape aufzurufen wurden noch einige Fehler gemeledet. Nach Behebung
+   der Fehler funktioniert auch der Aufruf mit IncScape.
+ - In der Klasse AstronomyData die Funktionen GetSunRiseAndSetInfo(), GetMoonRiseAndSetInfo()
+   und CreateMoonPhaseList() implemnentiert. Klasse SexagesimalAngle implementiert.
+ - Textfelder für die aktuellen Werte der Sonne, der Erde und des Mondes in die
+   GUI aufgenommen.
+ - Im Panel "Settings" die Einstellungen für den eigenen Standort und sowie die
+   Schriftgrößen der Labels und der Textfelder implementiert.
+
+
+v0.9.0 02.08.2026
+
+ - Komplette Neuimplementierung. Erster Schritt ist die heliozentrische Ansicht
+   für die Anzeige im Tablet bzw. Handy und damit auch im Browser.
+ - Portierung der Klasse Point3D.cs aus dem MayaTzolkin-Projekt nach Javascript.
+ - Erstellen der Grafik im svg-Format als String zum Neuzeichnen. Änderungen in
+   den Planetenpositionen erfolgt über Update der entsprechenden Properties. Alle
+   svg-Elemente, die für den Update in Frage kommen, wie z.B. die Planeten, die
+   Polarlinien usw. haben eine eindeutige ID. Damit muss kein Neuzeichnen statt-
+   finden, es werden nur die svg-Elemente verschoben.
+ - Konfigurationsparameter, wie z.B. in CCWebPhone als Objektliteral.
+ - Erstellen der Klassen CelestialBodyListItem, SpecialDayListItem, AstronomyData,
+   TraceBuffer sowie der Objektliterale zodiacSymbolData. Die Tierkreiszeichen-
+   symbole liegen alle im svg-Format vor.
+ - Klasse MyMoonSymbol für die Darstellung der aktuellen Mondphase erstellt.
+ - Die Planeten Merkur, Venus, Mars, Uranus, Neptun und Pluto als svg-Elemente
+   mit einem radialen Farbverlauf. Versuche den Jupiter ebenfalls als svg-
+   Element zu erstellen waren zwar ok, das Rasterimage, welches ich auch im der
+   Applikation MayaTzolkin verwende, sieht besser aus. Den Saturn habe ich zwar
+   auch als svg-Element erstellt, aber er gefällt mir noch nicht. Deshalb werden
+   die Erde, der Jupiter und der Saturn weiterhin als Rastergrafik beibehalten.
