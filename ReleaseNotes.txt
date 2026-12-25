@@ -1,5 +1,12 @@
 --- SolarSystemWeb ------------------------------------------------------------
 
+v3.1.1 vom 25.12.2026
+
+ - In der geozentrischen Ansicht haben die angedeuteten Orbitbögen gefehlt.
+ - Ergänzungen in den Readme-Dateien bezüglich der Ordnerstruktur und den Dateien.
+
+
+
 v3.1.0 vom 11.12.2026
 
  - Fehler bei der Positionierung der Blickrichtungslinie bei manueller Änderungen

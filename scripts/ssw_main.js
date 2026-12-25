@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "SolarSystemWeb, v3.1.0 11.12.2026, RHS-Soft 2024-2026";
+const VERSION = "SolarSystemWeb, v3.1.1 25.12.2026, RHS 2024-2026";
 
 let m_tmMain               = null;  // is the setInterval timer which is used as the basic heartbeat
 let m_tsLastUpdate         = null;  // timestamp of last calculation of the planet positions
@@ -865,7 +865,7 @@ function onPageLoadComplete()
     {
       m_dialogMsg.style.backgroundColor = m_cfgGeneric.ColorBackgroundMsgDefault;
       m_dialogMsgLettering1.innerHTML = 'Eine Bedienungsanleitung befindet sich im Tab <b>Info</b>';
-      m_dialogMsgLettering2.innerHTML = "";
+      m_dialogMsgLettering2.innerHTML = "(An instruction manual can be found under the <b>Info</b> tab)";
 
       m_dialogMsg.showModal();
 

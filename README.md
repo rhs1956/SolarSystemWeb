@@ -20,7 +20,7 @@ Als Browser habe ich den Firefox, Opera und den Chrome (Windows-Desktop) sowie d
 beide Android) verwendet.
 
 ### Version
-3.1.0 vom 11.12.2026
+3.1.1 vom 25.12.2026
 
 
 ### Hinweise zu externen Resourcen
@@ -115,6 +115,19 @@ Die Tagesliste zeigt die Kalenderwoche, die Sonnenauf- und Untergangszeiten, die
 sowie die jeweilige Mondphase der vergangenen Woche und den folgenden drei Wochen an.
 
   <img src="./Ansicht-Tagesliste.png" width="450">
+
+
+### Ordnerstruktur
+
+Für die SolarSystemWeb-Applikation werden folgende Dateien benötigt:
+
+- *SolarSystemWeb.html*, enthält die HTML-Daten
+- *SolarSystemWeb.css*, enthält die CSS-Anweisungen
+- Ordner *scripts*, enthält die JavaScript-Dateien
+
+Zusätzlich gibt es noch:
+- *SolarSystemWeb-v3.1.1.html*, ist die zusammengefasste Datei mit css und allen JavaScript-Dateien (und der aktuellen Version im Namen)
+- *index.html*, hat den gleichen Inhalt wie die Datei *SolarSystemWeb-v3.1.1.html* und wird von GitHub zum Aufruf über eine URL verwendet
 
 
 ### Sonstiges

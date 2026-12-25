@@ -20,7 +20,7 @@ As for browsers, I have used Firefox, Opera, and Chrome (on Windows desktop), as
 and a Xiaomi tablet REDMI Pad 2, both running Android).
 
 ### Version
-3.1.0 from 11.12.2026
+3.1.1 from 25.12.2026
 
 ### Notes on external resources
 - ***Astronomy Engine for javascript*** library by [***Don Cross***](http://cosinekitty.com)
@@ -116,6 +116,19 @@ The daily list displays the calendar week, sunrise and sunset times, the duratio
 as well as the respective moon phase for the past week and the following three weeks.
 
   <img src="./Ansicht-Tagesliste.png" width="450">
+
+
+### Folder structure
+
+The following files are required for the SolarSystemWeb application:
+
+- *SolarSystemWeb.html*, contains the HTML data
+- *SolarSystemWeb.css*, contains the CSS instructions
+- Ordner *scripts*, contains the JavaScript files
+
+Zusätzlich gibt es noch:
+- *SolarSystemWeb-v3.1.1.html*, is the bundled file containing CSS and all JavaScript files (with the current version included in the name)
+- *index.html*, has the same content as the file *SolarSystemWeb-v3.1.1.html* and is used by GitHub to make it accessible via a URL
 
 
 ### Other

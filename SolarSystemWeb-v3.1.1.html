@@ -3341,9 +3341,9 @@ let cfgParameter = {
   }
 }; 
 let helioUserSettings = {
-  "idHelioRotX":            { "LastSaved": 65,  "Default": 65,  "Min": -120, "Max": 120, "Step": 0.5, "StepSlider": 0.5, "LargeStep": 5,   "TopView": 0,  "SideView": -90 },
-  "idHelioRotY":            { "LastSaved": 10,  "Default": 10,  "Min": -120, "Max": 120, "Step": 0.5, "StepSlider": 0.5, "LargeStep": 5,   "TopView": 0,  "SideView": 0 },
-  "idHelioRotZ":            { "LastSaved": -15, "Default": -15, "Min": -270, "Max": 270, "Step": 0.5, "StepSlider": 0.5, "LargeStep": 5,   "TopView": 0,  "SideView": 0 },
+  "idHelioRotX":            { "LastSaved": 65,  "Default": 65,  "Min": 0,    "Max": 90,  "Step": 0.5, "StepSlider": 0.5, "LargeStep": 5,   "TopView": 0,  "SideView": -90 },
+  "idHelioRotY":            { "LastSaved": 10,  "Default": 10,  "Min": -90,  "Max": 90,  "Step": 0.5, "StepSlider": 0.5, "LargeStep": 5,   "TopView": 0,  "SideView": 0 },
+  "idHelioRotZ":            { "LastSaved": -15, "Default": -15, "Min": -180, "Max": 180, "Step": 0.5, "StepSlider": 0.5, "LargeStep": 5,   "TopView": 0,  "SideView": 0 },
   "idHelioOffsetX":         { "LastSaved": 0,   "Default": 0,   "Min": -100, "Max": 100, "Step": 1,   "StepSlider": 1,    "LargeStep": 10, "TopView": 0,  "SideView": 20 },
   "idHelioOffsetY":         { "LastSaved": 0,   "Default": 0,   "Min": -100, "Max": 100, "Step": 1,   "StepSlider": 1,    "LargeStep": 10, "TopView": 0,  "SideView": 20 },
   "idHelioMarginLR":        { "LastSaved": 0,   "Default": 10,  "Min": 0,    "Max": 50,  "Step": 1,   "StepSlider": 1,    "LargeStep": 5,  "TopView": 0,  "SideView": 20 },
@@ -8502,6 +8502,10 @@ function drawSolarSystemGeo()
     for (const ll_bodyListItem of m_geoBodyDict.values())
     {
       l_body = ll_bodyListItem.ItemBody;
+      if ((l_body !== 'Earth') && (l_body !== 'Sun') && (l_body !== 'Moon'))
+      {
+        m_svgGeo.push(getDrawingEclipticPlanetOrbit(ll_bodyListItem, ll_bodyListItem.ItemNonScaleDistance, m_orbitMode));
+      }
       if ((l_body === 'Mercury') || (l_body === 'Venus') || (l_body === 'Mars') || (l_body === 'Uranus') || (l_body === 'Neptune') || (l_body === 'Pluto'))
       {
         drawPlanetsGeo(ll_bodyListItem);
@@ -9125,14 +9129,14 @@ function getFormatedDate(p_date, p_withTime, p_withIsoWeek)
     "IsoWeekNbr":   l_isoWeekNbr
   };
 } // end of getFormatedDate
-function getISOWeek(date)
+function getISOWeek(p_date)
 {
   let l_date = undefined;
   let l_dayNum = undefined;
   let l_yearStart = undefined;
   try
   {
-    l_date = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    l_date = new Date(Date.UTC(p_date.getFullYear(), p_date.getMonth(), p_date.getDate()));
     l_dayNum = l_date.getUTCDay() || 7;
     l_date.setUTCDate(l_date.getUTCDate() + 4 - l_dayNum);
     l_yearStart = new Date(Date.UTC(l_date.getUTCFullYear(), 0, 1));
@@ -9546,7 +9550,7 @@ function getSolarEclipse()
  // scripts/ssw_main.js
 
 
-const VERSION = "SolarSystemWeb, v3.1.0 11.12.2026, RHS-Soft 2024-2026";
+const VERSION = "SolarSystemWeb, v3.1.1 25.12.2026, RHS 2024-2026";
 let m_tmMain               = null; 
 let m_tsLastUpdate         = null; 
 let m_tsLastRedraw         = null; 
@@ -10140,7 +10144,7 @@ function onPageLoadComplete()
     {
       m_dialogMsg.style.backgroundColor = m_cfgGeneric.ColorBackgroundMsgDefault;
       m_dialogMsgLettering1.innerHTML = 'Eine Bedienungsanleitung befindet sich im Tab <b>Info</b>';
-      m_dialogMsgLettering2.innerHTML = "";
+      m_dialogMsgLettering2.innerHTML = "(An instruction manual can be found under the <b>Info</b> tab)";
       m_dialogMsg.showModal();
       userSettingsSave(true);
     }

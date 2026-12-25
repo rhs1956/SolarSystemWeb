@@ -598,6 +598,12 @@ function drawSolarSystemGeo()
     {
       l_body = ll_bodyListItem.ItemBody;
 
+      if ((l_body !== 'Earth') && (l_body !== 'Sun') && (l_body !== 'Moon'))
+      {
+        // Draw an indicative orbit (Sun's orbit is drawn separately)
+        m_svgGeo.push(getDrawingEclipticPlanetOrbit(ll_bodyListItem, ll_bodyListItem.ItemNonScaleDistance, m_orbitMode));
+      }
+
       if ((l_body === 'Mercury') || (l_body === 'Venus') || (l_body === 'Mars') || (l_body === 'Uranus') || (l_body === 'Neptune') || (l_body === 'Pluto'))
       {
         drawPlanetsGeo(ll_bodyListItem);

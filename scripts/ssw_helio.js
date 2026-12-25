@@ -495,13 +495,11 @@ function drawSolarSystemHeliocentric()
 
       if ((l_body !== 'Sun') && (l_body !== 'Moon'))  // Sun and Moon can be ignored (they will be drawn later)
       {
-
         if (l_body !== 'Earth')
         {
           // Draw an indicative orbit (Earth's orbit is drawn separately)
           m_svgHelio.push(getDrawingEclipticPlanetOrbit(ll_bodyListItem, ll_bodyListItem.ItemNonScaleDistance, m_orbitMode));
         }
-
 
         if ((l_body === 'Mercury') || (l_body === 'Venus') || (l_body === 'Mars') || (l_body === 'Uranus') || (l_body === 'Neptune') || (l_body === 'Pluto'))
         {
