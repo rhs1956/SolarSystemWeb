@@ -1,5 +1,11 @@
 --- SolarSystemWeb ------------------------------------------------------------
 
+v3.1.2 vom 26.12.2026
+
+ - Fehler beim Update der geozentrischen Ansicht bei Auswahl eines Zeitpunktes
+   behoben. Die Positionstabelle wurde nicht aktualisiert.
+
+
 v3.1.1 vom 25.12.2026
 
  - In der geozentrischen Ansicht haben die angedeuteten Orbitbögen gefehlt.

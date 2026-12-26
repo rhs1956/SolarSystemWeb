@@ -20,7 +20,7 @@ As for browsers, I have used Firefox, Opera, and Chrome (on Windows desktop, Win
 and a Xiaomi tablet REDMI Pad 2, both running Android).
 
 ### Version
-3.1.1 from 25.12.2026
+3.1.2 from 26.12.2026
 
 
 ### Program invocation

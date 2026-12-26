@@ -20,7 +20,7 @@ Als Browser habe ich den Firefox, Opera und den Chrome (Windows-Desktop, Windows
 beide Android) verwendet.
 
 ### Version
-3.1.1 vom 25.12.2026
+3.1.2 vom 26.12.2026
 
 
 ### Programmaufruf

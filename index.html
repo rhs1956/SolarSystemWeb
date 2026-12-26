@@ -9550,7 +9550,7 @@ function getSolarEclipse()
  // scripts/ssw_main.js
 
 
-const VERSION = "SolarSystemWeb, v3.1.1 25.12.2026, RHS 2024-2026";
+const VERSION = "SolarSystemWeb, v3.1.2 26.12.2026, RHS 2024-2026";
 let m_tmMain               = null; 
 let m_tsLastUpdate         = null; 
 let m_tsLastRedraw         = null; 
@@ -12282,7 +12282,7 @@ try
   }
   else if (m_svgContent === SvgContent.SVG_GEO)
   {
-    recalculateAndRedrawGeo(true, true);
+    recalculateAndRedrawSolarSystemGeo(true, true);
   }
   else if (m_svgContent === SvgContent.SVG_TOPO)
   {

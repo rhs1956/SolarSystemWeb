@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "SolarSystemWeb, v3.1.1 25.12.2026, RHS 2024-2026";
+const VERSION = "SolarSystemWeb, v3.1.2 26.12.2026, RHS 2024-2026";
 
 let m_tmMain               = null;  // is the setInterval timer which is used as the basic heartbeat
 let m_tsLastUpdate         = null;  // timestamp of last calculation of the planet positions
@@ -3866,7 +3866,7 @@ try
   }
   else if (m_svgContent === SvgContent.SVG_GEO)
   {
-    recalculateAndRedrawGeo(true, true);
+    recalculateAndRedrawSolarSystemGeo(true, true);
   }
   else if (m_svgContent === SvgContent.SVG_TOPO)
   {
