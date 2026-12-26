@@ -16,11 +16,17 @@ The distances of the inner planets are shown to scale, while the outer planets a
 so that all the planets can be displayed together.
 
 The application is written entirely in *HTML5* and *JavaScript*, and the drawings are created in SVG format.
-As for browsers, I have used Firefox, Opera, and Chrome (on Windows desktop), as well as Chrome (on a Samsung phone GALAXY A26
+As for browsers, I have used Firefox, Opera, and Chrome (on Windows desktop, Windows 10), as well as Chrome (on a Samsung phone GALAXY A26
 and a Xiaomi tablet REDMI Pad 2, both running Android).
 
 ### Version
 3.1.1 from 25.12.2026
+
+
+### Program invocation
+[Start from here](https://rhs1956.github.io/SolarSystemWeb/)
+or download the repository an open the file *SolarSystemWeb.html* in your browser. 
+
 
 ### Notes on external resources
 - ***Astronomy Engine for javascript*** library by [***Don Cross***](http://cosinekitty.com)
@@ -47,6 +53,8 @@ and a Xiaomi tablet REDMI Pad 2, both running Android).
   - a drawing showing the planets scaled for both size and distance from the Sun
 
   - the next three solar eclipses, if any
+  
+  - the position of the sun at the solstices and equinoxes.
 
   - tabular presentation of current planetary coordinates for heliocentric, geocentric, and topocentric views
 
@@ -58,6 +66,9 @@ and a Xiaomi tablet REDMI Pad 2, both running Android).
 - Settings for your own location and various font sizes, as well as the ability to export and import settings
 
 - In the Log tab, there is an option to copy the visualizations in SVG format to the clipboard
+
+- A table below the representation of the solar system, containing current values ​​for the Sun, the Earth, and the Moon. 
+  Fields with values that change over time are updated every minute.
 
 
 ### Heliocentric View
@@ -80,7 +91,7 @@ In the geocentric representation, the Earth is placed at the center.
 
   <img src="./Ansicht-Geozentrisch.png" width="450">
 
-The distances of the celestial bodies — the Sun, Mercury, Venus, and Mars — from the Earth are shown to scale, while 
+<br>The distances of the celestial bodies — the Sun, Mercury, Venus, and Mars — from the Earth are shown to scale, while 
 the outer planets are depicted at a fixed distance.
 The positions of the vernal equinox, the equinoxes, and the solstices are marked along the line of the "solar orbit."
 Additionally, the first day of each month is indicated by a blue dot, with the first of January shown in red.
@@ -98,7 +109,7 @@ The topocentric view shows the positions of the planets relative to one's own lo
 
   <img src="./Ansicht-Topozentrisch.png" width="450"/>
 
-The horizon line is shown, marked with the corresponding cardinal directions. Planets above the horizon line would be 
+<br>The horizon line is shown, marked with the corresponding cardinal directions. Planets above the horizon line would be 
 potentially visible after sunset. Planets below the horizon line are not visible from one's own location.
 
 If you look at midday, when the sun is at its highest point (the time is displayed in the text fields at the bottom of 
@@ -113,7 +124,8 @@ Clicking on a planet's name displays its precise azimuth and altitude values in 
 ### Daily List
 
 The daily list displays the calendar week, sunrise and sunset times, the duration of daylight, moonrise and moonset times,
-as well as the respective moon phase for the past week and the following three weeks.
+as well as the respective moon phase for the past week and the following three weeks. The current day is framed in magenta.
+The respective Sundays are highlighted in a darker gray for better clarity.
 
   <img src="./Ansicht-Tagesliste.png" width="450">
 

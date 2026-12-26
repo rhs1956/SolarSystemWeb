@@ -13,14 +13,19 @@ Reihe von Programmiersprachen ist sehr gut dokumentiert.
 
 Der Schwerpunkt liegt auf einer möglichst anschaulichen Ansicht und der Bedienung auf dem Handy/Tablet. 
 Die Abstände der inneren Planeten sind maßstabsgerecht, die der äußeren haben einen nicht maßstabsgerechten, 
-festen Abstand, um alle Planeten gemeinsam drstellen zu können. 
+festen Abstand, um alle Planeten gemeinsam darstellen zu können. 
 
 Die Applikation ist vollständig in *HTML5* und *JavaScript* geschrieben, die Zeichnungen werden im *SVG-Format* erstellt.
-Als Browser habe ich den Firefox, Opera und den Chrome (Windows-Desktop) sowie den Chrome (Samsung-Handy GALAXY A26 und Xiaomi-Tablet REDMI Pad 2, 
+Als Browser habe ich den Firefox, Opera und den Chrome (Windows-Desktop, Windows 10) sowie den Chrome (Samsung-Handy GALAXY A26 und Xiaomi-Tablet REDMI Pad 2, 
 beide Android) verwendet.
 
 ### Version
 3.1.1 vom 25.12.2026
+
+
+### Programmaufruf
+[Von hier starten](https://rhs1956.github.io/SolarSystemWeb/)
+oder das Repository herunterladen und die Datei *SolarSystemWeb.html* im Browser öffnen. 
 
 
 ### Hinweise zu externen Resourcen
@@ -47,7 +52,9 @@ beide Android) verwendet.
 
   - einer Zeichnung mit den maßstabsgerechten Planetengrößen und Planetenabständen zur Sonne.
 
-  - den kommenden drei Sonnenfinsternissen
+  - den kommenden drei Sonnenfinsternissen, falls ermittelbar.
+  
+  - der Sonnenposition an den Sonnenwenden und Tag- und Nachgleichen.
 
   - tabellarischer Darstellung der aktuellen Planetenkoordinaten für die helio-, geo- und topozentrischer Ansicht.
 
@@ -59,6 +66,9 @@ beide Android) verwendet.
 - Einstellungen für den eigenen Standort und ein paar Schriftgrößen, sowie dem Exportieren und Importieren der Einstellungen.
 
 - Im Log-Tab gibt es die Möglichkeit die Darstellungen im SVG-Format in die Zwischenablage zu kopieren.
+
+- Eine Tabelle unterhalb der Sonnensystemdarstellung mit aktuellen Werten für die Sonne, der Erde und den Mond. Felder mit
+  zeitlich veränderlichen Werten werden jede Minute aktualisiert.
 
 
 ### Heliozentrische Ansicht
@@ -81,7 +91,7 @@ In der geozentrischen Darstellung befindet sich die Erde im Mittelpunkt.
 
   <img src="./Ansicht-Geozentrisch.png" width="450">
 
-Die Entfernungen der Himmelskörper Sonne, Merkur, Venus und Mars zur Erde sind maßstabsgerecht, die der äußeren Planeten 
+<br>Die Entfernungen der Himmelskörper Sonne, Merkur, Venus und Mars zur Erde sind maßstabsgerecht, die der äußeren Planeten 
 werden in einem festen Abstand gezeichnet.
 Auf der Linie des "Sonnenorbits" befinden sich die Positionen des Frühlingspunktes, der Tag- und Nachgleichen und der Sonnenwenden.
 Außerdem wird jeder erste Tag des Monats als blauer Punkt und der erste Januar in Rot  dargestellt.
@@ -98,7 +108,7 @@ Die topozentrische Ansicht zeigt die Planetenpositionen bezogen auf den eigenen 
 
   <img src="./Ansicht-Topozentrisch.png" width="450">
 
-Dargestellt wird die Horzontline mit den entsprechenden Himmelsrichtungen. Planeten oberhalb der Horizontline wären, nach dem
+<br>Dargestellt wird die Horzontline mit den entsprechenden Himmelsrichtungen. Planeten oberhalb der Horizontline wären, nach dem
 Sonnenuntergang, potentiell sichtbar. Planeten unterhalb der Horizontline sind vom eigenen Standort aus nicht sichtbar.
 
 Blickt man zur Mittagszeit, wenn die Sonne am höchsten steht (Die Zeit wird in den Textfeldern am unteren Bildrand angezeigt) in
@@ -112,7 +122,8 @@ Beim Klick auf einen Planetennamen werden dessen genaue Werte für Azimut und Al
 ### Tagesliste
 
 Die Tagesliste zeigt die Kalenderwoche, die Sonnenauf- und Untergangszeiten, die Sonnenstundendauer, die Mondauf- und Untergangszeiten 
-sowie die jeweilige Mondphase der vergangenen Woche und den folgenden drei Wochen an.
+sowie die jeweilige Mondphase der vergangenen Woche und den folgenden drei Wochen an. Der aktuelle Tag ist magentafarben umrahmt.
+Die jeweiligen Sonntage sind, zur besseren Übersichtlichkeit, mit einem dunkleren Grau hinterlegt.
 
   <img src="./Ansicht-Tagesliste.png" width="450">
 
@@ -133,7 +144,7 @@ Zusätzlich gibt es noch:
 ### Sonstiges
 
 Mit dem Programm **HtmlDocumentMergeScripts.exe** lassen sich die Dateien *SolarSystemWeb.html*, *SolarSystemWeb.css* und alle 
-referenzierten *javascript-Dateien* in eine einzige html-Datei zusammenfassen. Diese Einzeldatei lässt sich dann auf das Handy
+referenzierten *javascript-Dateien* in eine einzige html-Datei zusammenfassen. Diese Einzeldatei lässt sich dann z.B. auf das Handy
 und/oder Tablet kopieren und über den dortigen Dateiexplorer im (Chrome)Browser anzeigen (mir ist es nicht gelungen, die 
 *SolarSystemWeb.html* Datei mit ihren einzelenen *javascript-Dateien* im Handy/Tablet aufzurufen).
 
